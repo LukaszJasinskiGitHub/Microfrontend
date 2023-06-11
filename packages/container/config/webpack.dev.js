@@ -19,6 +19,7 @@ const devConfig = {
       name: "conatiner",
       remotes: {
         panelAlfa: "panelAlfaName@http://localhost:8081/remoteEntry.js",
+        panelBeta: "panelBetaName@http://localhost:8082/remoteEntry.js",
       },
       shared: packageJson.dependencies,
     }),

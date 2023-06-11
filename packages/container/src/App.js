@@ -1,14 +1,19 @@
 import React from "react";
-import { mount } from "panelAlfa/PanelAlfaApp";
-import PanelAlfaApp from "./components/PanelAlfaApp";
+import Stack from "@mui/material/Stack";
+import Divider from "@mui/material/Divider";
 
-console.log(mount);
+import PanelAlfaApp from "./components/PanelAlfaApp";
+import PanelBetaApp from "./components/PanelBetaApp";
 
 export default () => {
   return (
-    <div>
-      <div>container app</div>
+    <Stack
+      direction="row"
+      spacing={2}
+      divider={<Divider orientation="vertical" flexItem />}
+    >
       <PanelAlfaApp />
-    </div>
+      <PanelBetaApp />
+    </Stack>
   );
 };
