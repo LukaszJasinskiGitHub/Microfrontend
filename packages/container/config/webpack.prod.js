@@ -15,7 +15,7 @@ const prodConfig = {
     new ModuleFederationPlugin({
       name: "container",
       remotes: {
-        panelAlfa: `panelAlfa@${domain}/panelAlfa/latest/remoteEntry.js`,
+        panelAlfa: `panelAlfaName@${domain}/panelAlfa/latest/remoteEntry.js`,
       },
       shared: packageJson.dependencies,
     }),

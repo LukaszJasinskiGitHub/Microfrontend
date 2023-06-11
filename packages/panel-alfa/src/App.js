@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 
 export default () => {
+  const [counter, setCounter] = React.useState(0);
   return (
     <Card sx={{ maxWidth: 345 }}>
       <CardMedia
@@ -23,10 +24,21 @@ export default () => {
           stanowią obecnie panele fotowoltaiczne. Wartość wyprodukowanej przez
           nie energii jest dość trudna do oszacowania, jednak możliwa.
         </Typography>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ fontWeight: "bold", mt: 1 }}
+        >
+          Ilość podłączonych modułów: {counter}
+        </Typography>
       </CardContent>
       <CardActions>
-        <Button size="small">Wyłącz</Button>
-        <Button size="small">Szczegóły</Button>
+        <Button size="small" onClick={() => setCounter(counter + 1)}>
+          Dodaj
+        </Button>
+        <Button size="small" onClick={() => setCounter(counter - 1)}>
+          Usuń
+        </Button>
       </CardActions>
     </Card>
   );
