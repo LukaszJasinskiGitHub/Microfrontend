@@ -7,7 +7,7 @@ console.log(mount);
 export default () => {
   return (
     <div>
-      <div>container</div>
+      <div>container app</div>
       <PanelAlfaApp />
     </div>
   );
