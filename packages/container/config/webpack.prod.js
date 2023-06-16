@@ -17,6 +17,7 @@ const prodConfig = {
       remotes: {
         panelAlfa: `panelAlfaName@${domain}/panelAlfa/latest/remoteEntry.js`,
         panelBeta: `panelBetaName@${domain}/panelBeta/latest/remoteEntry.js`,
+        panelChartsExample: `panelChartsExampleName@${domain}/panelChartsExample/latest/remoteEntry.js`,
       },
       shared: packageJson.dependencies,
     }),

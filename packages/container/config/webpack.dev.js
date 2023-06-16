@@ -20,6 +20,8 @@ const devConfig = {
       remotes: {
         panelAlfa: "panelAlfaName@http://localhost:8081/remoteEntry.js",
         panelBeta: "panelBetaName@http://localhost:8082/remoteEntry.js",
+        panelChartsExample:
+          "panelChartsExampleName@http://localhost:8083/remoteEntry.js",
       },
       shared: packageJson.dependencies,
     }),
