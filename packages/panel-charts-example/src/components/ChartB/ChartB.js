@@ -1,4 +1,7 @@
 import React from "react";
+import Typography from "@mui/material/Typography";
+import Stack from "@mui/material/Stack";
+
 import {
   BarChart,
   Bar,
@@ -13,7 +16,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import { data } from "./data";
+import { data } from "./dataChartB";
 import Papa from "papaparse";
 
 export default function App() {
@@ -41,10 +44,23 @@ export default function App() {
   console.log(correctData);
 
   return (
-    <>
+    <Stack
+      component="section"
+      flexDirection="column"
+      justifyContent="center"
+      alignItems="center"
+      sx={{ mb: 8, p: 0 }}
+    >
+      <Typography
+        variant="h4"
+        component="h2"
+        sx={{ pb: 2, textTransform: "uppercase" }}
+      >
+        Unit Beta
+      </Typography>
       <BarChart
-        width={500}
-        height={300}
+        width={700}
+        height={400}
         data={correctData}
         margin={{
           top: 5,
@@ -63,31 +79,6 @@ export default function App() {
         <Bar dataKey="uv" fill="#82ca9d" />
         <Bar dataKey="amt" fill="#ffc658" />
       </BarChart>
-      <LineChart
-        width={500}
-        height={300}
-        data={correctData}
-        margin={{
-          top: 5,
-          right: 30,
-          left: 20,
-          bottom: 5,
-        }}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="name" />
-        <YAxis />
-        <Tooltip />
-        <Legend />
-        <Line
-          type="monotone"
-          dataKey="pv"
-          stroke="#8884d8"
-          activeDot={{ r: 8 }}
-        />
-        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
-        <Line type="monotone" dataKey="amt" stroke="#ffc658" />
-      </LineChart>
-    </>
+    </Stack>
   );
 }

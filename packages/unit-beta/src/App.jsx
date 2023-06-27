@@ -7,32 +7,30 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 
 export default () => {
-  const [counter, setCounter] = React.useState(0);
+  const [counter, setCounter] = React.useState(5);
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card sx={{ maxWidth: 345, m: 2 }}>
       <CardMedia
         sx={{ height: 140 }}
-        image="https://hymon.pl/wp-content/uploads/2022/02/ile-energii-produkuje-panel-fotowoltaiczny.jpg"
+        image="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQM6xQ3u0g18kMu0HC6Csu9At9C5cTqC2ujzPMD888ekWqaJ63uLphvs8273LbmnWP_0NRy3A5VF56aGLVwCS8lSMF9v8_EE2mBRqre4H6czlsJv06GpAA4&usqp=CAE"
         title="green iguana"
       />
       <CardContent>
         <Typography gutterBottom variant="h5" component="div">
-          Panel Alfa
+          Zasobnik Beta
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Najpopularniejszą metodą produkcji energii elektrycznej ze słońca
-          stanowią obecnie panele fotowoltaiczne. Wartość wyprodukowanej przez
-          nie energii jest dość trudna do oszacowania, jednak możliwa.
+        <Typography variant="body2" color="text.secondary" sx={{fontStyle: 'italic', color: 'red'}}>
+          Brak możliwości redukcji poboru mocy z sieci
         </Typography>
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{ fontWeight: "bold", mt: 1 }}
+          sx={{ fontWeight: "bold", mt: 2 }}
         >
           Ilość podłączonych modułów: {counter}
         </Typography>
       </CardContent>
-      <CardActions>
+      <CardActions sx={{pt: 0}}>
         <Button size="small" onClick={() => setCounter(counter + 1)}>
           Dodaj
         </Button>

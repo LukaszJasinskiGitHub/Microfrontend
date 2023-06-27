@@ -7,14 +7,14 @@ const prodConfig = {
   mode: "production",
   output: {
     filename: "[name].[contenthash].js",
-    publicPath: "/panelAlfa/latest/",
+    publicPath: "/unitBeta/latest/",
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "panelAlfaName",
+      name: "unitBetaName",
       filename: "remoteEntry.js",
       exposes: {
-        "./PanelAlfaApp": "./src/bootstrap.js",
+        "./UnitBetaApp": "./src/bootstrap.js",
       },
       shared: packageJson.dependencies,
     }),

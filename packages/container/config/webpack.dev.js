@@ -18,8 +18,8 @@ const devConfig = {
     new ModuleFederationPlugin({
       name: "conatiner",
       remotes: {
-        panelAlfa: "panelAlfaName@http://localhost:8081/remoteEntry.js",
-        panelBeta: "panelBetaName@http://localhost:8082/remoteEntry.js",
+        unitAlfa: "unitAlfaName@http://localhost:8081/remoteEntry.js",
+        unitBeta: "unitBetaName@http://localhost:8082/remoteEntry.js",
         panelChartsExample:
           "panelChartsExampleName@http://localhost:8083/remoteEntry.js",
       },

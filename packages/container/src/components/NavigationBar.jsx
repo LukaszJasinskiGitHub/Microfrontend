@@ -11,7 +11,7 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
-import AdbIcon from '@mui/icons-material/Adb';
+import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
 
 const pages = ['Dashboard', 'Panele Fotowoltaiczne', 'Turbiny Wiatrowe'];
 const settings = ['Profil', 'Ustawienia', 'Dashboard', 'Wyloguj'];
@@ -39,7 +39,7 @@ function NavigationBar() {
     <AppBar position="static">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+          <MonitorHeartIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
           <Typography
             variant="h6"
             noWrap
@@ -55,9 +55,8 @@ function NavigationBar() {
               textDecoration: 'none',
             }}
           >
-            LOGO
+            Monitor & Control System
           </Typography>
-
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
             <IconButton
               size="large"
@@ -94,7 +93,7 @@ function NavigationBar() {
               ))}
             </Menu>
           </Box>
-          <AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+          <MonitorHeartIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
           <Typography
             variant="h5"
             noWrap
@@ -111,9 +110,9 @@ function NavigationBar() {
               textDecoration: 'none',
             }}
           >
-            LOGO
+            Monitor & Control System
           </Typography>
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+          <Box sx={{ flexGrow: 1, mr: 3, display: { xs: 'none', md: 'flex', justifyContent: 'flex-end'} }}>
             {pages.map((page) => (
               <Button
                 key={page}

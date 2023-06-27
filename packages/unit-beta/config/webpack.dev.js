@@ -15,10 +15,10 @@ const devConfig = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "panelBetaName",
+      name: "unitBetaName",
       filename: "remoteEntry.js",
       exposes: {
-        "./PanelBetaApp": "./src/bootstrap.js",
+        "./UnitBetaApp": "./src/bootstrap.js",
       },
       shared: packageJson.dependencies,
     }),
