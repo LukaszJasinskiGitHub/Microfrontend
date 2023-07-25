@@ -1,5 +1,5 @@
 {
-  "name": "unit-alfa",
+  "name": "unit-alfa-control",
   "version": "1.0.0",
   "scripts": {
     "start": "webpack serve --config config/webpack.dev.js",
@@ -8,7 +8,10 @@
   "dependencies": {
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.14.1",
     "@mui/material": "^5.13.4",
+    "@mui/x-data-grid": "^6.9.2",
+    "@mui/x-data-grid-generator": "^6.10.0",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
     "react-router-dom": "^5.2.0"

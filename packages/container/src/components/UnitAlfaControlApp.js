@@ -1,4 +1,4 @@
-import { mount } from "unitAlfa/UnitAlfaApp";
+import { mount } from "unitAlfaControl/UnitAlfaControlApp";
 import React, { useRef, useEffect } from "react";
 
 export default () => {

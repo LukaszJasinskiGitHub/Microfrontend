@@ -18,7 +18,7 @@ const devConfig = {
       name: "unitAlfaName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitAlfaApp": "./src/bootstrap.js",
+        "./UnitAlfaControlApp": "./src/bootstrap.js",
       },
       shared: packageJson.dependencies,
     }),

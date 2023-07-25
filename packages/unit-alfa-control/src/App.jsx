@@ -5,11 +5,22 @@ import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import ControlTable from "./components/ControlTable"
 
 export default () => {
   const [counter, setCounter] = React.useState(2);
   return (
-    <Card sx={{ maxWidth: 345, m: 2 }}>
+    <Box
+      component="section"
+      flexDirection="column"
+      sx={{ width: 800 }}
+    >
+      <ControlTable />
+    </Box>
+  );
+};
+{/* <Card sx={{ maxWidth: 345, m: 2 }}>
       <CardMedia
         sx={{ height: 140 }}
         image="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT5N9_ZJh5JlElRbOPG1bZqSLyWwUnrDqYbF5__Ae1wZ70gTcxHCrf2m99I2niR-5TsC8vJUJxCcfOiH5_gkuHyMNUTfDFq3K6r5S-XAg5opjUB9E8DEO67vA&usqp=CAE"
@@ -42,6 +53,4 @@ export default () => {
           Usuń
         </Button>
       </CardActions>
-    </Card>
-  );
-};
+    </Card> */}

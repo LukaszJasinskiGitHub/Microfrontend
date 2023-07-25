@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 
 import NavigationBar from "./components/NavigationBar";
 
-import UnitAlfaApp from "./components/UnitAlfaApp";
+import UnitAlfaControlApp from "./components/UnitAlfaControlApp";
 import UnitBetaApp from "./components/UnitBetaApp";
 import PanelChartsExampleApp from "./components/PanelChartsExampleApp";
 
@@ -21,14 +21,14 @@ export default () => {
     >
       <NavigationBar />
       <Box component="section" sx={{ px: 5, py: 10 }}>
-        <PanelChartsExampleApp />
+        {/* <PanelChartsExampleApp /> */}
         <Stack flexDirection="column" alignItems="center">
           <Typography gutterBottom variant="h2" component="div" sx={{mt: 8}}>
             Panel Monitorowania
           </Typography>
           <Stack flexDirection="row" justifyContent="center">
-            <UnitAlfaApp />
-            <UnitBetaApp />
+            <UnitAlfaControlApp />
+            {/* <UnitBetaApp /> */}
           </Stack>
         </Stack>
       </Box>
