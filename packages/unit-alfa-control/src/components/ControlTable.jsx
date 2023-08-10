@@ -1,120 +1,151 @@
 import * as React from "react";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import { DataGrid, GridCellModes } from "@mui/x-data-grid";
 
-// import { Vehicle } from '../../../interfaces';
-import { createRowData } from "./utils";
-// import { translations } from './translations';
+export default function ControlTable() {
+  const [selectedCellParams, setSelectedCellParams] = React.useState(null);
+  const [cellModesModel, setCellModesModel] = React.useState({});
+  const [data, setData] = React.useState(rows);
 
-const data = [
-  {
-    time: "01-02",
-    price: "10",
-    weather: "18",
-    setCharge: "0",
-    chargeLevel: "50",
-  },
-  {
-    time: "02-03",
-    price: "15",
-    weather: "19",
-    setCharge: "+10",
-    chargeLevel: "60",
-  },
-  {
-    time: "04-05",
-    price: "5",
-    weather: "17",
-    setCharge: "+20",
-    chargeLevel: "80",
-  },
-  {
-    time: "05-06",
-    price: "23",
-    weather: "18",
-    setCharge: "-40",
-    chargeLevel: "40",
-  },
-  {
-    time: "07-08",
-    price: "22",
-    weather: "14",
-    setCharge: "+10",
-    chargeLevel: "50",
-  },
-  {
-    time: "08-09",
-    price: "10",
-    weather: "15",
-    setCharge: "0",
-    chargeLevel: "50",
-  },
-  {
-    time: "09-10",
-    price: "11",
-    weather: "16",
-    setCharge: "0",
-    chargeLevel: "50",
-  },
-];
+  console.log("3", data);
 
-const columns = [
-  { field: "id", headerName: "ID", width: 0 },
-  { field: "time", headerName: "Godzina",  flex: 15 },
-  { field: "price", headerName: "Cena",  flex: 20 },
-  { field: "weather", headerName: "Pogoda", flex: 18 },
-  { field: "setCharge", headerName: "Wartość", editable: true, flex: 18 },
-  { field: "chargeLevel", headerName: "Poziom", editable: true, flex: 18},
-];
+  function EditToolbar(props) {
+    const { selectedCellParams, cellMode, cellModesModel, setCellModesModel } =
+      props;
 
-const ControlTable = ({ vehicles, isLoading }) => {
- const [data1, setData1] = React.useState(data)
+    const handleSaveOrEdit = () => {
+      if (!selectedCellParams) {
+        return;
+      }
+      const { id, field } = selectedCellParams;
+      // console.log("5", selectedCellParams);
+      // let newArr = [...data];
+      // newArr[id] = { ...newArr[id], filed: field };
+      // console.log("4", newArr);
+      // setData(newArr);
 
-  const tableRows = React.useMemo(
-    () =>
-      data.map(({ time, price, weather, setCharge, chargeLevel }, index) =>
-        createRowData(`${index}`, time, price, weather, setCharge, chargeLevel)
-      ),
-    [data]
+      if (cellMode === "edit") {
+        setCellModesModel({
+          ...cellModesModel,
+          [id]: {
+            ...cellModesModel[id],
+            [field]: { mode: GridCellModes.View },
+          },
+        });
+      } else {
+        setCellModesModel({
+          ...cellModesModel,
+          [id]: {
+            ...cellModesModel[id],
+            [field]: { mode: GridCellModes.Edit },
+          },
+        });
+      }
+    };
+
+    const handleCancel = () => {
+      if (!selectedCellParams) {
+        return;
+      }
+      const { id, field } = selectedCellParams;
+      setCellModesModel({
+        ...cellModesModel,
+        [id]: {
+          ...cellModesModel[id],
+          [field]: { mode: GridCellModes.View, ignoreModifications: true },
+        },
+      });
+    };
+
+    const handleMouseDown = (event) => {
+      // Keep the focus in the cell
+      event.preventDefault();
+    };
+
+    return (
+      <Box sx={{ borderBottom: 1, borderColor: "divider", p: 1, }}>
+        <Button
+          onClick={handleSaveOrEdit}
+          onMouseDown={handleMouseDown}
+          disabled={!selectedCellParams}
+          variant="outlined"
+        >
+          {cellMode === "edit" ? "Edytuj" : "Zapisz"}
+        </Button>
+        <Button
+          onClick={handleCancel}
+          onMouseDown={handleMouseDown}
+          disabled={cellMode === "view"}
+          variant="outlined"
+          sx={{ ml: 1 }}
+        >
+          Anuluj
+        </Button>
+      </Box>
+    );
+  }
+
+  const handleCellFocus = React.useCallback((event) => {
+    const row = event.currentTarget.parentElement;
+    const id = row.dataset.id;
+    const field = event.currentTarget.dataset.field;
+    setSelectedCellParams({ id, field });
+  }, []);
+
+  const cellMode = React.useMemo(() => {
+    if (!selectedCellParams) {
+      return "view";
+    }
+    const { id, field } = selectedCellParams;
+    return cellModesModel[id]?.[field]?.mode || "view";
+  }, [cellModesModel, selectedCellParams]);
+
+  const handleCellKeyDown = React.useCallback(
+    (params, event) => {
+      if (cellMode === "edit") {
+        // Prevents calling event.preventDefault() if Tab is pressed on a cell in edit mode
+        event.defaultMuiPrevented = true;
+      }
+    },
+    [cellMode]
   );
 
-  const handleRowEditCommit = React.useCallback(
-    (params) => {
-      console.log(params);
-        // const id = params.id;
-        // const key = params.field;
-        // const value = params.value; 
-      }, []
-);
-
-const handleProcessRowUpdate = (newRow, oldRow) => {
-  console.log(newRow, oldRow);
-  let newArr = [...data1]
-  newArr[index] = newRow;
-  console.log(newArr);
-  setData1(newArr)
-}
-
-console.log(data1);
-
-
+  const handleCellEditStop = (params, event) => {
+    const { id, row } = params;
+    console.log(params);
+    let newArr = [...data];
+    console.log("4", newArr);
+    newArr[id - 1] = row;
+    setData(newArr);
+    event.defaultMuiPrevented = true;
+  };
 
   return (
-    <div style={{ width: "100%" }}>
+    <div style={{ height: 400, width: "100%" }}>
       <DataGrid
-        onCellEditCommit={handleRowEditCommit}
-        processRowUpdate={handleProcessRowUpdate}
-        onCellModesModelChange={handleCellModesModelChange}
-        onProcessRowUpdateError={(error) => console.log(error)}
-        editMode="row"
-        rows={tableRows}
+        rows={data}
         columns={columns}
-        loading={isLoading || tableRows.length === 0}
-        initialState={{
-          pagination: {
-            paginationModel: { page: 0, pageSize: 30 },
+        onCellKeyDown={handleCellKeyDown}
+        cellModesModel={cellModesModel}
+        onCellEditStop={handleCellEditStop}
+        onCellE
+        onCellModesModelChange={(model) => setCellModesModel(model)}
+        slots={{
+          toolbar: EditToolbar,
+        }}
+        slotProps={{
+          toolbar: {
+            cellMode,
+            selectedCellParams,
+            setSelectedCellParams,
+            cellModesModel,
+            setCellModesModel,
+          },
+          cell: {
+            onFocus: handleCellFocus,
           },
         }}
-        pageSizeOptions={[5, 10, 20, 30, 50, 100]}
         localeText={{
           // ...translations,
           MuiTablePagination: {
@@ -130,9 +161,76 @@ console.log(data1);
             },
           },
         }}
+        pageSizeOptions={[5, 10, 15, 20]}
       />
     </div>
   );
-};
+}
 
-export default ControlTable;
+const columns = [
+  { field: "id", headerName: "ID", width: 0 },
+  { field: "time", headerName: "Godzina", flex: 15 },
+  { field: "price", headerName: "Cena", flex: 20 },
+  { field: "weather", headerName: "Pogoda", flex: 18 },
+  { field: "setCharge", headerName: "Wartość", editable: true, flex: 18 },
+  { field: "chargeLevel", headerName: "Poziom", editable: true, flex: 18 },
+];
+
+const rows = [
+  {
+    id: 1,
+    time: "01:00-02:00",
+    price: "10",
+    weather: "18",
+    setCharge: "0",
+    chargeLevel: "50%",
+  },
+  {
+    id: 2,
+    time: "02:00-03:00",
+    price: "15",
+    weather: "19",
+    setCharge: "+10",
+    chargeLevel: "60%",
+  },
+  {
+    id: 3,
+    time: "04:00-05:00",
+    price: "5",
+    weather: "17",
+    setCharge: "+20",
+    chargeLevel: "80%",
+  },
+  {
+    id: 4,
+    time: "05:00-06:00",
+    price: "23",
+    weather: "18",
+    setCharge: "-40",
+    chargeLevel: "40%",
+  },
+  {
+    id: 5,
+    time: "07:00-08:00",
+    price: "22",
+    weather: "14",
+    setCharge: "+10",
+    chargeLevel: "50%",
+  },
+  {
+    id: 6,
+    time: "08:00-09:00",
+    price: "10",
+    weather: "15",
+    setCharge: "0",
+    chargeLevel: "50%",
+  },
+  {
+    id: 7,
+    time: "09:00-10:00",
+    price: "11",
+    weather: "16",
+    setCharge: "0",
+    chargeLevel: "50%",
+  },
+];

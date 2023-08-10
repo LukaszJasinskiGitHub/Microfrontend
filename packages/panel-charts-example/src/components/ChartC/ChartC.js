@@ -1,24 +1,21 @@
 import React from "react";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
+import Box from "@mui/material/Box";
 import {
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ReferenceLine,
   LineChart,
   Line,
-  ResponsiveContainer,
 } from "recharts";
 
 import { data } from "./dataChartC";
 import Papa from "papaparse";
 
-export default function App() {
+export default function ChartC() {
   const [parsedData, setParsedData] = React.useState([]);
 
   React.useEffect(() => {
@@ -33,55 +30,90 @@ export default function App() {
 
   const correctData = parsedData.map((data, index) => {
     return {
-      name: `nr.${index}`,
-      uv: data[0],
-      pv: data[1],
-      amt: data[2],
+      date: `${index}`,
+      G1: data[0],
+      O1: data[1],
+      Z1: data[2],
     };
   });
 
   console.log(correctData);
 
   return (
-    <Stack
+    <Box
       component="section"
       flexDirection="column"
-      justifyContent="center"
-      alignItems="center"
-      sx={{ mb: 8, p: 0 }}
+      sx={{
+        width: 800,
+        border: "1px solid gray",
+        p: 2,
+        mb: 2,
+        mr: 2,
+        boxShadow:
+          "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
+      }}
     >
-      <Typography
-        variant="h4"
-        component="h2"
-        sx={{ pb: 2, textTransform: "uppercase" }}
+      <Stack
+        component="section"
+        flexDirection="column"
+        justifyContent="center"
+        alignItems="center"
+        sx={{ mb: 3, p: 0 }}
       >
-        Unit Gamma
+        <Typography
+          variant="h4"
+          component="h2"
+          sx={{ pb: 2, textTransform: "uppercase" }}
+        >
+          Zasobnik <strong>M1</strong>
+        </Typography>
+        <LineChart
+          width={780}
+          height={400}
+          data={correctData}
+          margin={{
+            top: 5,
+            right: 30,
+            left: 0,
+            bottom: 5,
+          }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="date" />
+          <YAxis />
+          <Tooltip />
+          <Legend />
+          <Line
+            type="monotone"
+            dataKey="O1"
+            stroke="#8884d8"
+            activeDot={{ r: 8 }}
+          />
+          <Line type="monotone" dataKey="G1" stroke="#82ca9d" />
+          <Line type="monotone" dataKey="Z1" stroke="#ffc658" />
+        </LineChart>
+      </Stack>
+      <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
+        <Stack
+          component="section"
+          flexDirection="column"
+          justifyContent="center"
+          sx={{ p: 0 }}
+        >
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Bilans <strong>B1</strong>: -500 MW
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja <strong>G1</strong>: 4000 MW
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Odbiór <strong>O1</strong>: 4500 MW
+          </Typography>
+          <Typography sx={{ fontSize: 18 }}>
+            Zasobnik <strong>Z1</strong>: 80 %
+          </Typography>
+        </Stack>
       </Typography>
-      <LineChart
-        width={1200}
-        height={600}
-        data={correctData}
-        margin={{
-          top: 5,
-          right: 30,
-          left: 20,
-          bottom: 5,
-        }}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="name" />
-        <YAxis />
-        <Tooltip />
-        <Legend />
-        <Line
-          type="monotone"
-          dataKey="pv"
-          stroke="#8884d8"
-          activeDot={{ r: 8 }}
-        />
-        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
-        <Line type="monotone" dataKey="amt" stroke="#ffc658" />
-      </LineChart>
-    </Stack>
+    </Box>
   );
 }

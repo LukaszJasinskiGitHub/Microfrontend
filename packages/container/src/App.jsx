@@ -21,7 +21,7 @@ export default () => {
     >
       <NavigationBar />
       <Box component="section" sx={{ px: 5, py: 10 }}>
-        {/* <PanelChartsExampleApp /> */}
+        <PanelChartsExampleApp />
         <Stack flexDirection="column" alignItems="center">
           <Typography gutterBottom variant="h2" component="div" sx={{mt: 8}}>
             Panel Monitorowania
