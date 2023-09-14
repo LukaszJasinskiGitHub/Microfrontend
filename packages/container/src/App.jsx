@@ -5,10 +5,12 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 import NavigationBar from "./components/NavigationBar";
-
 import UnitAlfaControlApp from "./components/UnitAlfaControlApp";
-import UnitBetaApp from "./components/UnitBetaApp";
+import UnitBetaControlApp from "./components/UnitBetaControlApp";
 import PanelChartsExampleApp from "./components/PanelChartsExampleApp";
+import UnitAlfaMonitoringApp from "./components/UnitAlfaMonitoringApp";
+import UnitBetaMonitoringApp from "./components/UnitBetaMonitoringApp";
+import BalanceMonitoringApp from "./components/BalanceMonitoringApp";
 
 import "./App.css";
 
@@ -21,14 +23,25 @@ export default () => {
     >
       <NavigationBar />
       <Box component="section" sx={{ px: 5, py: 10 }}>
-        <PanelChartsExampleApp />
         <Stack flexDirection="column" alignItems="center">
-          <Typography gutterBottom variant="h2" component="div" sx={{mt: 8}}>
+          <Typography gutterBottom variant="h2" component="div">
             Panel Monitorowania
           </Typography>
-          <Stack flexDirection="row" justifyContent="center">
+          {/* <PanelChartsExampleApp /> */}
+          <Stack flexDirection="row" alignItems="center" justifyContent='center'  flexWrap="wrap">
+            <BalanceMonitoringApp />
+            <UnitAlfaMonitoringApp />
+            <UnitBetaMonitoringApp />
+          </Stack>
+        </Stack>
+
+        <Stack flexDirection="column" alignItems="center">
+          <Typography gutterBottom variant="h2" component="div" sx={{ mt: 8 }}>
+            Panel Sterowania
+          </Typography>
+          <Stack flexDirection="row" alignItems="center" justifyContent='center'  flexWrap="wrap">
             <UnitAlfaControlApp />
-            {/* <UnitBetaApp /> */}
+            <UnitBetaControlApp />
           </Stack>
         </Stack>
       </Box>

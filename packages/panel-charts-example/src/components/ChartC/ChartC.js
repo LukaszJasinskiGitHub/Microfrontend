@@ -12,32 +12,28 @@ import {
   Line,
 } from "recharts";
 
-import { data } from "./dataChartC";
+import { storageDataAll } from "./storageDataAll";
 import Papa from "papaparse";
 
 export default function ChartC() {
-  const [parsedData, setParsedData] = React.useState([]);
+  const [parsedDataAll, setParsedDataAll] = React.useState([]);
 
   React.useEffect(() => {
-    Papa.parse(data, {
+    Papa.parse(storageDataAll, {
       complete: function (results) {
-        setParsedData(results.data);
+        setParsedDataAll(results.data);
       },
     });
   }, []);
 
-  console.log(parsedData);
-
-  const correctData = parsedData.map((data, index) => {
+  const correctData = parsedDataAll.map((data, index) => {
     return {
-      date: `${index}`,
-      G1: data[0],
+      date: data[0],
       O1: data[1],
-      Z1: data[2],
+      G1: data[2],
+      Z1: data[3],
     };
   });
-
-  console.log(correctData);
 
   return (
     <Box
@@ -65,7 +61,7 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase" }}
         >
-          Zasobnik <strong>M1</strong>
+          Jednostka <strong>M1</strong>
         </Typography>
         <LineChart
           width={780}

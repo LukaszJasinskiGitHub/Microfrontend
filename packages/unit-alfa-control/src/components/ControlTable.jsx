@@ -8,8 +8,6 @@ export default function ControlTable() {
   const [cellModesModel, setCellModesModel] = React.useState({});
   const [data, setData] = React.useState(rows);
 
-  console.log("3", data);
-
   function EditToolbar(props) {
     const { selectedCellParams, cellMode, cellModesModel, setCellModesModel } =
       props;
@@ -64,14 +62,14 @@ export default function ControlTable() {
     };
 
     return (
-      <Box sx={{ borderBottom: 1, borderColor: "divider", p: 1, }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider", p: 1 }}>
         <Button
           onClick={handleSaveOrEdit}
           onMouseDown={handleMouseDown}
           disabled={!selectedCellParams}
           variant="outlined"
         >
-          {cellMode === "edit" ? "Edytuj" : "Zapisz"}
+          {cellMode === "edit" ? "Zapisz" : "Edytuj"}
         </Button>
         <Button
           onClick={handleCancel}
@@ -117,12 +115,17 @@ export default function ControlTable() {
     let newArr = [...data];
     console.log("4", newArr);
     newArr[id - 1] = row;
+    console.log(row);
+    if (!!row.setCharge) {
+      newArr[id].chargeLevel = newArr[id - 1].chargeLevel + row.setCharge;
+    }
     setData(newArr);
-    event.defaultMuiPrevented = true;
+    // TODO: dodać check if more than 100%
+    // event.defaultMuiPrevented = true;
   };
 
   return (
-    <div style={{ height: 400, width: "100%" }}>
+    <div style={{ height: 550, width: "100%" }}>
       <DataGrid
         rows={data}
         columns={columns}
@@ -168,12 +171,51 @@ export default function ControlTable() {
 }
 
 const columns = [
-  { field: "id", headerName: "ID", width: 0 },
-  { field: "time", headerName: "Godzina", flex: 15 },
-  { field: "price", headerName: "Cena", flex: 20 },
-  { field: "weather", headerName: "Pogoda", flex: 18 },
-  { field: "setCharge", headerName: "Wartość", editable: true, flex: 18 },
-  { field: "chargeLevel", headerName: "Poziom", editable: true, flex: 18 },
+  {
+    field: "id",
+    headerName: "ID",
+    width: 0,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "time",
+    headerName: "Godzina",
+    flex: 15,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "price",
+    headerName: "Cena [zł]",
+    flex: 20,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "weather",
+    headerName: "Pogoda [F]",
+    flex: 18,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "setCharge",
+    headerName: "Zadaj wartość [%]",
+    editable: true,
+    flex: 18,
+    type: "number",
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "chargeLevel",
+    headerName: "Poziom [%]",
+    flex: 18,
+    type: "number",
+    headerAlign: "center",
+    align: "center",
+  },
 ];
 
 const rows = [
@@ -182,55 +224,113 @@ const rows = [
     time: "01:00-02:00",
     price: "10",
     weather: "18",
-    setCharge: "0",
-    chargeLevel: "50%",
+    setCharge: 0,
+    chargeLevel: 20,
   },
   {
     id: 2,
     time: "02:00-03:00",
     price: "15",
     weather: "19",
-    setCharge: "+10",
-    chargeLevel: "60%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
   {
     id: 3,
     time: "04:00-05:00",
     price: "5",
     weather: "17",
-    setCharge: "+20",
-    chargeLevel: "80%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
   {
     id: 4,
     time: "05:00-06:00",
     price: "23",
     weather: "18",
-    setCharge: "-40",
-    chargeLevel: "40%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
   {
     id: 5,
     time: "07:00-08:00",
     price: "22",
     weather: "14",
-    setCharge: "+10",
-    chargeLevel: "50%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
   {
     id: 6,
     time: "08:00-09:00",
     price: "10",
     weather: "15",
-    setCharge: "0",
-    chargeLevel: "50%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
   {
     id: 7,
     time: "09:00-10:00",
     price: "11",
     weather: "16",
-    setCharge: "0",
-    chargeLevel: "50%",
+    setCharge: 0,
+    chargeLevel: 0,
   },
 ];
+// const rows = [
+//   {
+//     id: 1,
+//     time: "01:00-02:00",
+//     price: "10",
+//     weather: "18",
+//     setCharge: "0",
+//     chargeLevel: "50",
+//   },
+//   {
+//     id: 2,
+//     time: "02:00-03:00",
+//     price: "15",
+//     weather: "19",
+//     setCharge: "+10",
+//     chargeLevel: "60",
+//   },
+//   {
+//     id: 3,
+//     time: "04:00-05:00",
+//     price: "5",
+//     weather: "17",
+//     setCharge: "+20",
+//     chargeLevel: "80",
+//   },
+//   {
+//     id: 4,
+//     time: "05:00-06:00",
+//     price: "23",
+//     weather: "18",
+//     setCharge: "-40",
+//     chargeLevel: "40",
+//   },
+//   {
+//     id: 5,
+//     time: "07:00-08:00",
+//     price: "22",
+//     weather: "14",
+//     setCharge: "+10",
+//     chargeLevel: "50",
+//   },
+//   {
+//     id: 6,
+//     time: "08:00-09:00",
+//     price: "10",
+//     weather: "15",
+//     setCharge: "0",
+//     chargeLevel: "50",
+//   },
+//   {
+//     id: 7,
+//     time: "09:00-10:00",
+//     price: "11",
+//     weather: "16",
+//     setCharge: "0",
+//     chargeLevel: "50",
+//   },
+// ];

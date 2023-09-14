@@ -11,7 +11,7 @@ const prodConfig = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "unitAlfaName",
+      name: "unitAlfaControlName",
       filename: "remoteEntry.js",
       exposes: {
         "./UnitAlfaControlApp": "./src/bootstrap.js",

@@ -1,7 +1,7 @@
 import React from "react";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-
+import Papa from "papaparse";
 import {
   BarChart,
   Bar,
@@ -11,13 +11,9 @@ import {
   Tooltip,
   Legend,
   ReferenceLine,
-  LineChart,
-  Line,
-  ResponsiveContainer,
 } from "recharts";
 
 import { data } from "./dataChartB";
-import Papa from "papaparse";
 
 export default function App() {
   const [parsedData, setParsedData] = React.useState([]);
@@ -40,8 +36,6 @@ export default function App() {
       amt: data[2],
     };
   });
-
-  console.log(correctData);
 
   return (
     <Stack

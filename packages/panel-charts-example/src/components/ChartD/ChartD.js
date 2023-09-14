@@ -2,6 +2,7 @@ import React from "react";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
+import Papa from "papaparse";
 import {
   XAxis,
   YAxis,
@@ -13,7 +14,6 @@ import {
 } from "recharts";
 
 import { data } from "./dataChartD";
-import Papa from "papaparse";
 
 export default function ChartD() {
   const [parsedData, setParsedData] = React.useState([]);
@@ -26,8 +26,6 @@ export default function ChartD() {
     });
   }, []);
 
-  console.log(parsedData);
-
   const correctData = parsedData.map((data, index) => {
     return {
       date: `${index}`,
@@ -36,8 +34,6 @@ export default function ChartD() {
       Zsum: data[2],
     };
   });
-
-  console.log(correctData);
 
   return (
     <Box
@@ -65,7 +61,7 @@ export default function ChartD() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase" }}
         >
-          Zasobniki <strong>Bilans</strong>
+          <strong>Bilans</strong>
         </Typography>
         <LineChart
           width={780}

@@ -96,6 +96,7 @@ const handleProcessRowUpdate = (newRow, oldRow) => {
 
 console.log(data1);
 
+
   return (
     <div style={{ width: "100%" }}>
       <DataGrid
