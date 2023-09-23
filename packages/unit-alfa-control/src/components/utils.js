@@ -1,17 +1,24 @@
 export function createRowData(
   id,
-  time,
+  date,
   price,
-  weather,
+  temperature,
+  wind,
+  sun,
   setCharge,
   chargeLevel
 ) {
+  const newId = Number(id);
+  const newSetCharge = Number(setCharge);
+  const newChargeLevel = Number(chargeLevel);
   return {
-    id,
-    time,
+    id: newId,
+    date,
     price,
-    weather,
-    setCharge,
-    chargeLevel,
+    temperature,
+    wind,
+    sun,
+    setCharge: newSetCharge,
+    chargeLevel: newChargeLevel,
   };
 }

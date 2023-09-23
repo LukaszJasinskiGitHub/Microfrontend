@@ -12,14 +12,15 @@ import {
   Line,
 } from "recharts";
 
-import { storageDataAll } from "./storageDataAll";
+import { dataChartC } from "./dataChartC";
 import Papa from "papaparse";
 
 export default function ChartC() {
   const [parsedDataAll, setParsedDataAll] = React.useState([]);
 
   React.useEffect(() => {
-    Papa.parse(storageDataAll, {
+    // Papa.parse(storageDataAll, {
+    Papa.parse(dataChartC, {
       complete: function (results) {
         setParsedDataAll(results.data);
       },
@@ -32,6 +33,7 @@ export default function ChartC() {
       O1: data[1],
       G1: data[2],
       Z1: data[3],
+      B1: data[4],
     };
   });
 
@@ -87,6 +89,7 @@ export default function ChartC() {
           />
           <Line type="monotone" dataKey="G1" stroke="#82ca9d" />
           <Line type="monotone" dataKey="Z1" stroke="#ffc658" />
+          <Line type="monotone" dataKey="B1" stroke="#6DB0F1" />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>

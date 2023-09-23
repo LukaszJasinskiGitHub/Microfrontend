@@ -3,10 +3,14 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { DataGrid, GridCellModes } from "@mui/x-data-grid";
 
-export default function ControlTable() {
+export default function ControlTable({ tableRows }) {
   const [selectedCellParams, setSelectedCellParams] = React.useState(null);
   const [cellModesModel, setCellModesModel] = React.useState({});
-  const [data, setData] = React.useState(rows);
+  const [data, setData] = React.useState();
+
+  React.useEffect(() => {
+    setData(tableRows);
+  }, [tableRows]);
 
   function EditToolbar(props) {
     const { selectedCellParams, cellMode, cellModesModel, setCellModesModel } =
@@ -123,11 +127,13 @@ export default function ControlTable() {
     // TODO: dodać check if more than 100%
     // event.defaultMuiPrevented = true;
   };
+  if (!data) return <div>loading..</div>;
 
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
         rows={data}
+        loading={!data.length}
         columns={columns}
         onCellKeyDown={handleCellKeyDown}
         cellModesModel={cellModesModel}
@@ -179,8 +185,8 @@ const columns = [
     align: "center",
   },
   {
-    field: "time",
-    headerName: "Godzina",
+    field: "date",
+    headerName: "Data",
     flex: 15,
     headerAlign: "center",
     align: "center",
@@ -193,8 +199,22 @@ const columns = [
     align: "center",
   },
   {
-    field: "weather",
-    headerName: "Pogoda [F]",
+    field: "temperature",
+    headerName: "Temp (°C)",
+    flex: 20,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "wind",
+    headerName: "Wiatr [m/s]",
+    flex: 20,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "sun",
+    headerName: "Nasłonecznie (W/m2)",
     flex: 18,
     headerAlign: "center",
     align: "center",

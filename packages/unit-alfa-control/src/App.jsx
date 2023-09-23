@@ -2,8 +2,27 @@ import * as React from "react";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import ControlTable from "./components/ControlTable";
+import Papa from "papaparse";
+
+import { dataControl } from "./data/dataControl";
+import { createRowData } from "./components/utils";
 
 export default () => {
+  const [parsedDataAll, setParsedDataAll] = React.useState([]);
+
+  React.useEffect(() => {
+    Papa.parse(dataControl, {
+      complete: function (results) {
+        setParsedDataAll(results.data);
+      },
+    });
+  }, []);
+
+  const tableRows = React.useMemo(() => parsedDataAll && parsedDataAll.map((data, index) => {
+    return createRowData(data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
+  }), [parsedDataAll]);
+
+
   return (
     <Box
       component="section"
@@ -24,7 +43,7 @@ export default () => {
       <Typography gutterBottom variant="h2" component="div" sx={{mt: 1, mb:3, fontSize: 16}}>
         Wartość wyjściowa naładowania <strong>20%</strong>
       </Typography>
-      <ControlTable />
+      {tableRows && <ControlTable tableRows={tableRows} />}
     </Box>
   );
 };
