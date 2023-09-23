@@ -76,17 +76,30 @@ export default function ChartC() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis />
+          <YAxis padding={{ top: 20, bottom: 10 }} />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
             dataKey="O1"
             stroke="#8884d8"
-            activeDot={{ r: 8 }}
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
           />
-          <Line type="monotone" dataKey="G1" stroke="#82ca9d" />
-          <Line type="monotone" dataKey="Z1" stroke="#ffc658" />
+          <Line
+            type="monotone"
+            dataKey="G1"
+            stroke="#82ca9d"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="Z1"
+            stroke="#ffc658"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>

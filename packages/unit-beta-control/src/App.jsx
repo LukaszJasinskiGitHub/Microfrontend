@@ -64,7 +64,8 @@ export default () => {
         component="div"
         sx={{ mt: 1, mb: 3, fontSize: 16 }}
       >
-        Wartość wyjściowa naładowania <strong>20%</strong>
+        Wartość wyjściowa naładowania{" "}
+        <strong>{tableRows[0]?.chargeLevel}%</strong>
       </Typography>
       {tableRows && <ControlTable tableRows={tableRows} />}
     </Box>

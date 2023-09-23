@@ -76,17 +76,30 @@ export default function ChartD() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis />
+          <YAxis padding={{ top: 10, bottom: 20 }} />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
             dataKey="Osum"
             stroke="#8884d8"
-            activeDot={{ r: 8 }}
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
           />
-          <Line type="monotone" dataKey="Gsum" stroke="#82ca9d" />
-          <Line type="monotone" dataKey="Zsum" stroke="#ffc658" />
+          <Line
+            type="monotone"
+            dataKey="Gsum"
+            stroke="#82ca9d"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="Zsum"
+            stroke="#ffc658"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
