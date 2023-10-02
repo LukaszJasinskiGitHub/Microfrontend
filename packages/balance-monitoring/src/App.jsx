@@ -1,12 +1,12 @@
 import * as React from "react";
 import Stack from "@mui/material/Stack";
 
-import ChartD from "./components/ChartD/ChartD";
+import Chart from "./components/Chart/Chart";
 
 export default () => {
   return (
     <Stack direction="row" flexWrap="wrap" justifyContent="center">
-      <ChartD />
+      <Chart />
     </Stack>
   );
 };

@@ -28,6 +28,10 @@ const devConfig = {
           "unitBetaControlName@http://localhost:8082/remoteEntry.js",
         unitBetaMonitoring:
           "unitBetaMonitoringName@http://localhost:8085/remoteEntry.js",
+        unitGammaControl:
+          "unitGammaControlName@http://localhost:8087/remoteEntry.js",
+        unitGammaMonitoring:
+          "unitGammaMonitoringName@http://localhost:8088/remoteEntry.js",
         panelChartsExample:
           "panelChartsExampleName@http://localhost:8083/remoteEntry.js",
       },

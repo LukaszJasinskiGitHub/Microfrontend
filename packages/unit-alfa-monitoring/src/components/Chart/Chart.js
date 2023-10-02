@@ -12,14 +12,14 @@ import {
   Line,
 } from "recharts";
 
-import { storageDataAll } from "./storageDataAll";
+import { dataChart } from "./dataChart";
 import Papa from "papaparse";
 
-export default function ChartC() {
+export default function Chart() {
   const [parsedDataAll, setParsedDataAll] = React.useState([]);
 
   React.useEffect(() => {
-    Papa.parse(storageDataAll, {
+    Papa.parse(dataChart, {
       complete: function (results) {
         setParsedDataAll(results.data);
       },
@@ -32,6 +32,7 @@ export default function ChartC() {
       O1: data[1],
       G1: data[2],
       Z1: data[3],
+      B1: data[4],
     };
   });
 
@@ -61,7 +62,7 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase" }}
         >
-          Jednostka <strong>M2</strong>
+          Jednostka <strong>M1</strong>
         </Typography>
         <LineChart
           width={780}
@@ -76,7 +77,7 @@ export default function ChartC() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 20, bottom: 10 }} />
+          <YAxis padding={{ top: 30, bottom: 30 }} />
           <Tooltip />
           <Legend />
           <Line
@@ -100,6 +101,13 @@ export default function ChartC() {
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
+          <Line
+            type="monotone"
+            dataKey="B1"
+            stroke="#6DB0F1"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
@@ -110,6 +118,15 @@ export default function ChartC() {
           sx={{ p: 0 }}
         >
           <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Odbiór o charakterze <strong>urządzeń laboratoryjnych</strong>
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja fotowoltaiczna <strong>PV1</strong>: 12 kWp
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Zasobnik energii <strong>Z1</strong>: 5 kWh
+          </Typography>
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
             Bilans <strong>B1</strong>: -500 MW
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
@@ -120,7 +137,7 @@ export default function ChartC() {
           </Typography>
           <Typography sx={{ fontSize: 18 }}>
             Zasobnik <strong>Z1</strong>: 80 %
-          </Typography>
+          </Typography> */}
         </Stack>
       </Typography>
     </Box>

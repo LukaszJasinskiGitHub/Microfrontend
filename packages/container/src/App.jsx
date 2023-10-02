@@ -10,6 +10,8 @@ import UnitBetaControlApp from "./components/UnitBetaControlApp";
 import PanelChartsExampleApp from "./components/PanelChartsExampleApp";
 import UnitAlfaMonitoringApp from "./components/UnitAlfaMonitoringApp";
 import UnitBetaMonitoringApp from "./components/UnitBetaMonitoringApp";
+import UnitGammaMonitoringApp from "./components/UnitGammaMonitoringApp";
+import UnitGammaControlApp from "./components/UnitGammaControlApp";
 import BalanceMonitoringApp from "./components/BalanceMonitoringApp";
 
 import "./App.css";
@@ -28,10 +30,16 @@ export default () => {
             Panel Monitorowania
           </Typography>
           {/* <PanelChartsExampleApp /> */}
-          <Stack flexDirection="row" alignItems="center" justifyContent='center'  flexWrap="wrap">
+          <Stack
+            flexDirection="row"
+            alignItems="center"
+            justifyContent="center"
+            flexWrap="wrap"
+          >
             <BalanceMonitoringApp />
             <UnitAlfaMonitoringApp />
             <UnitBetaMonitoringApp />
+            <UnitGammaMonitoringApp />
           </Stack>
         </Stack>
 
@@ -39,9 +47,15 @@ export default () => {
           <Typography gutterBottom variant="h2" component="div" sx={{ mt: 8 }}>
             Panel Sterowania
           </Typography>
-          <Stack flexDirection="row" alignItems="center" justifyContent='center'  flexWrap="wrap">
+          <Stack
+            flexDirection="row"
+            alignItems="center"
+            justifyContent="center"
+            flexWrap="wrap"
+          >
             <UnitAlfaControlApp />
             <UnitBetaControlApp />
+            <UnitGammaControlApp />
           </Stack>
         </Stack>
       </Box>

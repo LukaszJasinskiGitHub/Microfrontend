@@ -12,27 +12,26 @@ import {
   Line,
 } from "recharts";
 
-import { dataChartC } from "./dataChartC";
+import { dataChart } from "./dataChart";
 import Papa from "papaparse";
 
-export default function ChartC() {
+export default function Chart() {
   const [parsedDataAll, setParsedDataAll] = React.useState([]);
 
   React.useEffect(() => {
-    Papa.parse(dataChartC, {
+    Papa.parse(dataChart, {
       complete: function (results) {
         setParsedDataAll(results.data);
       },
     });
   }, []);
 
-  const correctData = parsedDataAll.map((data, index) => {
+  const correctData = parsedDataAll.map((data) => {
     return {
       date: data[0],
       O1: data[1],
       G1: data[2],
       Z1: data[3],
-      B1: data[4],
     };
   });
 
@@ -62,7 +61,7 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase" }}
         >
-          Jednostka <strong>M1</strong>
+          Jednostka <strong>M2</strong>
         </Typography>
         <LineChart
           width={780}
@@ -77,7 +76,7 @@ export default function ChartC() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 30, bottom: 30 }} />
+          <YAxis padding={{ top: 20, bottom: 10 }} />
           <Tooltip />
           <Legend />
           <Line
@@ -101,13 +100,6 @@ export default function ChartC() {
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
-          <Line
-            type="monotone"
-            dataKey="B1"
-            stroke="#6DB0F1"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
-          />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
@@ -118,17 +110,27 @@ export default function ChartC() {
           sx={{ p: 0 }}
         >
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>B1</strong>: -500 MW
+            Odbiór o średnim rocznym zapotrzebowaniu{" "}
+            <strong>11 kWh/dzień</strong>
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>G1</strong>: 4000 MW
+            Ładowarka pojazdów elektrycznych <strong>G1</strong>: 3 kW
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>O1</strong>: 4500 MW
+            Generacja fotowoltaiczna <strong>P1</strong>: 3,3 kWp
+          </Typography>
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Bilans <strong>B1</strong>: -500 kW
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja <strong>G1</strong>: 4000 kW
+          </Typography>
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Odbiór <strong>O1</strong>: 4500 kW
           </Typography>
           <Typography sx={{ fontSize: 18 }}>
             Zasobnik <strong>Z1</strong>: 80 %
-          </Typography>
+          </Typography> */}
         </Stack>
       </Typography>
     </Box>

@@ -20,6 +20,8 @@ const prodConfig = {
         unitAlfaMonitoring: `unitAlfaMonitoringName@${domain}/unitAlfaMonitoring/latest/remoteEntry.js`,
         unitBetaControl: `unitBetaControlName@${domain}/unitBetaControl/latest/remoteEntry.js`,
         unitBetaMonitoring: `unitBetaMonitoringName@${domain}/unitBetaMonitoring/latest/remoteEntry.js`,
+        unitGammaControl: `unitGammaControlName@${domain}/unitGammaControl/latest/remoteEntry.js`,
+        unitGammaMonitoring: `unitGammaMonitoringName@${domain}/unitGammaMonitoring/latest/remoteEntry.js`,
         panelChartsExample: `panelChartsExampleName@${domain}/panelChartsExample/latest/remoteEntry.js`,
       },
       shared: packageJson.dependencies,

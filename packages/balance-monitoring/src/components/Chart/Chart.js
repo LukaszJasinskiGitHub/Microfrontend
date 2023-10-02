@@ -13,9 +13,9 @@ import {
   Line,
 } from "recharts";
 
-import { data } from "./dataChartD";
+import { data } from "./dataChart";
 
-export default function ChartD() {
+export default function Chart() {
   const [parsedData, setParsedData] = React.useState([]);
 
   React.useEffect(() => {
@@ -76,7 +76,7 @@ export default function ChartD() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 10, bottom: 20 }} />
+          <YAxis padding={{ top: 0, bottom: 20 }} />
           <Tooltip />
           <Legend />
           <Line

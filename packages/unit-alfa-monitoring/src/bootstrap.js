@@ -7,7 +7,7 @@ export const mount = (el) => {
 };
 
 if (process.env.NODE_ENV === "development") {
-  const devRoot = document.querySelector("#_panel-charts-example-dev-root");
+  const devRoot = document.querySelector("#__unit-alfa-monitoring-dev-root");
 
   if (devRoot) {
     mount(devRoot);
