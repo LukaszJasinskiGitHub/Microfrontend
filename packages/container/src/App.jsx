@@ -12,6 +12,7 @@ import UnitAlfaMonitoringApp from "./components/UnitAlfaMonitoringApp";
 import UnitBetaMonitoringApp from "./components/UnitBetaMonitoringApp";
 import UnitGammaMonitoringApp from "./components/UnitGammaMonitoringApp";
 import UnitGammaControlApp from "./components/UnitGammaControlApp";
+import UnitDeltaMonitoringApp from "./components/UnitDeltaMonitoringApp";
 import BalanceMonitoringApp from "./components/BalanceMonitoringApp";
 
 import "./App.css";
@@ -40,6 +41,7 @@ export default () => {
             <UnitAlfaMonitoringApp />
             <UnitBetaMonitoringApp />
             <UnitGammaMonitoringApp />
+            <UnitDeltaMonitoringApp />
           </Stack>
         </Stack>
 

@@ -29,30 +29,16 @@ export default function ChartC() {
   const correctData = parsedDataAll.map((data) => {
     return {
       date: data[0],
-      PV1: data[1],
-      PV2: data[2],
-      PV3: data[3],
-      O1: data[4],
-      O2: data[5],
-      O3: data[6],
-      O4: data[7],
-      O5: data[8],
-      O6: data[9],
-      O7: data[10],
-      O8: data[11],
-      O9: data[12],
-      O10: data[13],
-      O11: data[14],
-      O12: data[15],
-      O13: data[16],
-      O14: data[17],
-      O15: data[18],
-      PSum: data[19],
-      OSum: data[20],
+      L: data[1],
+      GPV: data[2],
+      GW: data[3],
+      ZBSet: data[4],
+      ZWSet: data[5],
+      ZB: data[6],
+      ZW: data[7],
+      B: data[8],
     };
   });
-
-  // const dataArray = ["date", "PV1", "PV2", "PV3", "O1"];
 
   return (
     <Box
@@ -60,6 +46,7 @@ export default function ChartC() {
       flexDirection="column"
       sx={{
         width: 800,
+        height: 700,
         border: "1px solid gray",
         p: 2,
         mb: 2,
@@ -78,9 +65,9 @@ export default function ChartC() {
         <Typography
           variant="h4"
           component="h2"
-          sx={{ pb: 2, textTransform: "uppercase" }}
+          sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          Jednostka <strong>M3</strong>
+          <strong>M3</strong> - Rye microgrid w Norwegii
         </Typography>
         <LineChart
           width={780}
@@ -95,37 +82,63 @@ export default function ChartC() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 30, bottom: 30 }} />
+          <YAxis padding={{ top: 30, bottom: 120 }} />
           <Tooltip />
           <Legend />
-          <Line type="monotone" dataKey="PV1" stroke="#8884d8" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="PV2" stroke="#82ca9d" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="PV3" stroke="#ffc658" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O1" stroke="#EAB07B" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O2" stroke="#FFE4F6" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O3" stroke="#F6B4D5" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O4" stroke="#C7FEB8" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O5" stroke="#1769aa" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O6" stroke="#ab003c" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O7" stroke="#ff9100" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O8" stroke="#b26500" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O9" stroke="#834bff" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O10" stroke="#4615b2" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O11" stroke="#14a37f" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O12" stroke="#ab003c" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O13" stroke="#f50057" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O14" stroke="#8ab200" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O15" stroke="#00a0b2" dot={{ r: 1 }} />
           <Line
             type="monotone"
-            dataKey="PSum"
-            stroke="#b2a300"
+            dataKey="L"
+            name="Odbiór [kW]"
+            stroke="#1769aa"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="OSum"
-            stroke="#357a38"
+            dataKey="GPV"
+            name="Generacja PV [kW]"
+            stroke="#8884d8"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="GW"
+            name="Generacja Wiatr [kW]"
+            stroke="#82ca9d"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="ZBSet"
+            name="Zadane zasobnik bateryjny [kW]"
+            stroke="#ffc658"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="ZWSet"
+            name="Zadane zasobnik wodorowy [kW]"
+            stroke="#EAB07B"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="ZB"
+            name="Zasobnik Bateryjny [kW]"
+            stroke="#4615b2"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="ZW"
+            name="Zasobnik Wodorowy [kW]"
+            stroke="#00a0b2"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="B"
+            name="Bilans [kW]"
+            stroke="#f50057"
             dot={{ r: 1 }}
           />
         </LineChart>
@@ -137,21 +150,28 @@ export default function ChartC() {
           justifyContent="center"
           sx={{ p: 0 }}
         >
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
+            <strong>G1-G3</strong> – jednofazowe instalacje
+          </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
+            <strong>O1-O15</strong> – poszczególni odbiorcy w budynku
+            wielorodzinnym
+          </Typography> */}
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
             Mieszkania 1 do 15 <strong>O1-O15</strong>: 500 kW
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
             Bilans <strong>B1</strong>: -500 MW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
+          </Typography> */}
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
             Generacja <strong>G1</strong>: 0 MW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
+          </Typography> */}
+          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
             Odbiór <strong>O1</strong>: 500 kW
-          </Typography>
-          <Typography sx={{ fontSize: 18 }}>
+          </Typography> */}
+          {/* <Typography sx={{ fontSize: 18 }}>
             Zasobnik <strong>Z1</strong>: brak
-          </Typography>
+          </Typography> */}
         </Stack>
       </Typography>
     </Box>

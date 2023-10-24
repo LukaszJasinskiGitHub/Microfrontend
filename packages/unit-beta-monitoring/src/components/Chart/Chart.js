@@ -29,9 +29,11 @@ export default function Chart() {
   const correctData = parsedDataAll.map((data) => {
     return {
       date: data[0],
-      O1: data[1],
-      G1: data[2],
-      Z1: data[3],
+      O: data[1],
+      G: data[2],
+      PESet: data[3],
+      PE: data[4],
+      B: data[5],
     };
   });
 
@@ -41,6 +43,7 @@ export default function Chart() {
       flexDirection="column"
       sx={{
         width: 800,
+        height: 700,
         border: "1px solid gray",
         p: 2,
         mb: 2,
@@ -59,9 +62,9 @@ export default function Chart() {
         <Typography
           variant="h4"
           component="h2"
-          sx={{ pb: 2, textTransform: "uppercase" }}
+          sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          Jednostka <strong>M2</strong>
+          <strong>M2</strong> – prosument posiadający pojazd elektryczny
         </Typography>
         <LineChart
           width={780}
@@ -76,27 +79,46 @@ export default function Chart() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 20, bottom: 10 }} />
+          <YAxis padding={{ top: 0, bottom: 30 }} />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
-            dataKey="O1"
+            dataKey="O"
+            name="Odbiór [kW]"
             stroke="#8884d8"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
           <Line
             type="monotone"
-            dataKey="G1"
+            dataKey="G"
+            name="Generacja [kW]"
             stroke="#82ca9d"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
           <Line
             type="monotone"
-            dataKey="Z1"
+            dataKey="PESet"
+            name="Pojazd elektryczny harmonogram [kW]"
+            stroke="#ab003c"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="PE"
+            name="Pojazd elektryczny ładowanie [kW]"
             stroke="#ffc658"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="B"
+            name="Bilans [kW]"
+            stroke="#6DB0F1"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
@@ -110,14 +132,14 @@ export default function Chart() {
           sx={{ p: 0 }}
         >
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór o średnim rocznym zapotrzebowaniu{" "}
+            Odbiór o średnim rocznym zapotrzebowaniu:
             <strong>11 kWh/dzień</strong>
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Ładowarka pojazdów elektrycznych <strong>G1</strong>: 3 kW
+            Ładowarka pojazdów elektrycznych: <strong>3 kW</strong>
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja fotowoltaiczna <strong>P1</strong>: 3,3 kWp
+            Generacja fotowoltaiczna: <strong>3,3 kWp</strong>
           </Typography>
           {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
             Bilans <strong>B1</strong>: -500 kW

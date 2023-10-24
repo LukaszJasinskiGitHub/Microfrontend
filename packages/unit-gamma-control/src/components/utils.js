@@ -3,22 +3,30 @@ export function createRowData(
   date,
   price,
   temperature,
-  wind,
-  sun,
-  setCharge,
-  chargeLevel
+  load,
+  generationPV,
+  generationW,
+  setChargeB,
+  chargeLevelB,
+  setChargeW,
+  chargeLevelW
 ) {
   const newId = Number(id);
-  const newSetCharge = Number(setCharge);
-  const newChargeLevel = Number(chargeLevel);
+  const newSetChargeB = Number(setChargeB);
+  const newChargeLevelB = Number(chargeLevelB);
+  const newSetChargeW = Number(setChargeW);
+  const newChargeLevelW = Number(chargeLevelW);
   return {
     id: newId,
     date,
     price,
     temperature,
-    wind,
-    sun,
-    setCharge: newSetCharge,
-    chargeLevel: newChargeLevel,
+    load,
+    generationPV,
+    generationW,
+    setChargeB: newSetChargeB,
+    chargeLevelB: newChargeLevelB,
+    setChargeW: newSetChargeW,
+    chargeLevelW: newChargeLevelW,
   };
 }

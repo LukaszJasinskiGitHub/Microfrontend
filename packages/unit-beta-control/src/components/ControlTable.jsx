@@ -135,6 +135,7 @@ export default function ControlTable({ tableRows }) {
         rows={data}
         loading={!data.length}
         columns={columns}
+        columnVisibilityModel={{ id: false }}
         onCellKeyDown={handleCellKeyDown}
         cellModesModel={cellModesModel}
         onCellEditStop={handleCellEditStop}
@@ -180,16 +181,16 @@ const columns = [
   {
     field: "id",
     headerName: "ID",
-    width: 0,
+    width: 10,
     headerAlign: "center",
     align: "center",
   },
   {
     field: "date",
     headerName: "Data",
-    flex: 15,
-    headerAlign: "center",
-    align: "center",
+    flex: 20,
+    // headerAlign: "center",
+    // align: "center",
   },
   {
     field: "price",
@@ -206,36 +207,36 @@ const columns = [
     align: "center",
   },
   {
-    field: "wind",
-    headerName: "Wiatr [m/s]",
+    field: "load",
+    headerName: "Odbiór [kW]",
     flex: 20,
     headerAlign: "center",
     align: "center",
   },
   {
-    field: "sun",
-    headerName: "Nasłonecznie (W/m2)",
-    flex: 18,
+    field: "generation",
+    headerName: "Generacja [kW]",
+    flex: 20,
     headerAlign: "center",
     align: "center",
   },
   {
     field: "setCharge",
-    headerName: "Zadaj wartość [%]",
+    headerName: "Zadaj wartość mocy ładownia pojazdu",
     editable: true,
     flex: 18,
     type: "number",
     headerAlign: "center",
     align: "center",
   },
-  {
-    field: "chargeLevel",
-    headerName: "Poziom [%]",
-    flex: 18,
-    type: "number",
-    headerAlign: "center",
-    align: "center",
-  },
+  // {
+  //   field: "chargeLevel",
+  //   headerName: "Poziom [%]",
+  //   flex: 18,
+  //   type: "number",
+  //   headerAlign: "center",
+  //   align: "center",
+  // },
 ];
 
 const rows = [

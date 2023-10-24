@@ -120,8 +120,11 @@ export default function ControlTable({ tableRows }) {
     console.log("4", newArr);
     newArr[id - 1] = row;
     console.log(row);
-    if (!!row.setCharge) {
-      newArr[id].chargeLevel = newArr[id - 1].chargeLevel + row.setCharge;
+    if (!!row.setChargeB) {
+      newArr[id].chargeLevelB = newArr[id - 1].chargeLevelB + row.setChargeB;
+    }
+    if (!!row.setChargeW) {
+      newArr[id].chargeLevelW = newArr[id - 1].chargeLevelW + row.setChargeW;
     }
     setData(newArr);
     // TODO: dodać check if more than 100%
@@ -206,22 +209,29 @@ const columns = [
     align: "center",
   },
   {
-    field: "wind",
-    headerName: "Wiatr [m/s]",
+    field: "load",
+    headerName: "Odbiór [kW]",
     flex: 20,
     headerAlign: "center",
     align: "center",
   },
   {
-    field: "sun",
-    headerName: "Nasłonecznie (W/m2)",
-    flex: 18,
+    field: "generationPV",
+    headerName: "Generacja [kW]",
+    flex: 20,
     headerAlign: "center",
     align: "center",
   },
   {
-    field: "setCharge",
-    headerName: "Zadaj wartość [%]",
+    field: "generationW",
+    headerName: "Generacja [kW]",
+    flex: 20,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "setChargeB",
+    headerName: "Zadaj moc zasobnik bateryjny",
     editable: true,
     flex: 18,
     type: "number",
@@ -229,8 +239,25 @@ const columns = [
     align: "center",
   },
   {
-    field: "chargeLevel",
-    headerName: "Poziom [%]",
+    field: "chargeLevelB",
+    headerName: "SOC zasobnik bateryjny",
+    flex: 18,
+    type: "number",
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "setChargeW",
+    headerName: "Zadaj moc zasobnik wodorowy",
+    editable: true,
+    flex: 18,
+    type: "number",
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "chargeLevelW",
+    headerName: "SOC zasobnik wodorowy",
     flex: 18,
     type: "number",
     headerAlign: "center",

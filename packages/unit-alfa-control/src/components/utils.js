@@ -3,8 +3,8 @@ export function createRowData(
   date,
   price,
   temperature,
-  wind,
-  sun,
+  load,
+  generation,
   setCharge,
   chargeLevel
 ) {
@@ -16,8 +16,8 @@ export function createRowData(
     date,
     price,
     temperature,
-    wind,
-    sun,
+    load,
+    generation,
     setCharge: newSetCharge,
     chargeLevel: newChargeLevel,
   };

@@ -136,6 +136,7 @@ export default function ControlTable({ tableRows }) {
         loading={!data.length}
         columns={columns}
         onCellKeyDown={handleCellKeyDown}
+        columnVisibilityModel={{ id: false }}
         cellModesModel={cellModesModel}
         onCellEditStop={handleCellEditStop}
         onCellE
@@ -187,9 +188,9 @@ const columns = [
   {
     field: "date",
     headerName: "Data",
-    flex: 15,
-    headerAlign: "center",
-    align: "center",
+    flex: 25,
+    // headerAlign: "center",
+    // align: "center",
   },
   {
     field: "price",
@@ -206,15 +207,15 @@ const columns = [
     align: "center",
   },
   {
-    field: "wind",
-    headerName: "Wiatr [m/s]",
+    field: "load",
+    headerName: "Odbiór [kW]",
     flex: 20,
     headerAlign: "center",
     align: "center",
   },
   {
-    field: "sun",
-    headerName: "Nasłonecznie (W/m2)",
+    field: "generation",
+    headerName: "Generacja [kW]",
     flex: 18,
     headerAlign: "center",
     align: "center",
@@ -230,7 +231,7 @@ const columns = [
   },
   {
     field: "chargeLevel",
-    headerName: "Poziom [%]",
+    headerName: "SOC [%]",
     flex: 18,
     type: "number",
     headerAlign: "center",

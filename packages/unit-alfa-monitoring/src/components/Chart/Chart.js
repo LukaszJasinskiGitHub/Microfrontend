@@ -29,10 +29,11 @@ export default function Chart() {
   const correctData = parsedDataAll.map((data, index) => {
     return {
       date: data[0],
-      O1: data[1],
-      G1: data[2],
-      Z1: data[3],
-      B1: data[4],
+      O: data[1],
+      G: data[2],
+      ZSet: data[3],
+      Z: data[4],
+      B: data[5],
     };
   });
 
@@ -42,6 +43,7 @@ export default function Chart() {
       flexDirection="column"
       sx={{
         width: 800,
+        height: 700,
         border: "1px solid gray",
         p: 2,
         mb: 2,
@@ -60,9 +62,9 @@ export default function Chart() {
         <Typography
           variant="h4"
           component="h2"
-          sx={{ pb: 2, textTransform: "uppercase" }}
+          sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          Jednostka <strong>M1</strong>
+          <strong>M1</strong> - laboratorium badawczo-dydaktyczne
         </Typography>
         <LineChart
           width={780}
@@ -77,33 +79,45 @@ export default function Chart() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 30, bottom: 30 }} />
+          <YAxis padding={{ top: 10, bottom: 260 }} />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
-            dataKey="O1"
+            dataKey="O"
+            name="Odbiór [kW]"
             stroke="#8884d8"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
           <Line
             type="monotone"
-            dataKey="G1"
+            dataKey="G"
+            name="Generacja [kW]"
             stroke="#82ca9d"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
           <Line
             type="monotone"
-            dataKey="Z1"
+            dataKey="ZSet"
+            name="Zasobnik zadane [kW]"
+            stroke="#ab003c"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="Z"
+            name="Zasobnik [kW]"
             stroke="#ffc658"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
           <Line
             type="monotone"
-            dataKey="B1"
+            dataKey="B"
+            name="Bilans [kW]"
             stroke="#6DB0F1"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}

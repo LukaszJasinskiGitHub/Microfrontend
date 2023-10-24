@@ -28,10 +28,11 @@ export default function Chart() {
 
   const correctData = parsedData.map((data, index) => {
     return {
-      date: `${index}`,
-      Gsum: data[0],
-      Osum: data[1],
-      Zsum: data[2],
+      date: data[0],
+      Gsum: data[1],
+      Osum: data[2],
+      Zsum: data[3],
+      Msum: data[4],
     };
   });
 
@@ -41,6 +42,7 @@ export default function Chart() {
       flexDirection="column"
       sx={{
         width: 800,
+        height: 700,
         border: "1px solid gray",
         p: 2,
         mb: 2,
@@ -61,7 +63,7 @@ export default function Chart() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase" }}
         >
-          <strong>Bilans</strong>
+          <strong>Mikrosieć z perspektywy KSE</strong>
         </Typography>
         <LineChart
           width={780}
@@ -76,12 +78,13 @@ export default function Chart() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 0, bottom: 20 }} />
+          <YAxis padding={{ top: 155, bottom: 20 }} />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
             dataKey="Osum"
+            name="Odbiory [kW]"
             stroke="#8884d8"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -89,6 +92,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="Gsum"
+            name="Generacje [kW]"
             stroke="#82ca9d"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -96,7 +100,16 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="Zsum"
+            name="Zasobniki [kW]"
             stroke="#ffc658"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="Msum"
+            name="Mirosieć [kW]"
+            stroke="#6DB0F1"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
           />
@@ -110,17 +123,17 @@ export default function Chart() {
           sx={{ p: 0 }}
         >
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>Bsum</strong>: -4000 MW
+            Odbiory w mikrosieci
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>Gsum</strong>: 16000 MW
+            Generacja w mikrosieci
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>Osum</strong>: 20000 MW
+            Zasobniki w mikrosieci
           </Typography>
-          <Typography sx={{ fontSize: 18 }}>
+          {/* <Typography sx={{ fontSize: 18 }}>
             Zasobnik <strong>Zsum</strong>: 80 %
-          </Typography>
+          </Typography> */}
           {/* <Typography sx={{ fontSize: 18 }}>
             Cena <strong>11:00-12:00</strong>: 123 zł
           </Typography> */}
