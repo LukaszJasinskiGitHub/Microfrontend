@@ -15,7 +15,6 @@ const prodConfig = {
     new ModuleFederationPlugin({
       name: "container",
       remotes: {
-        balanceMonitoring: `balanceMonitoringName@${domain}/balanceMonitoring/latest/remoteEntry.js`,
         unitAlfaControl: `unitAlfaControlName@${domain}/unitAlfaControl/latest/remoteEntry.js`,
         unitAlfaMonitoring: `unitAlfaMonitoringName@${domain}/unitAlfaMonitoring/latest/remoteEntry.js`,
         unitBetaControl: `unitBetaControlName@${domain}/unitBetaControl/latest/remoteEntry.js`,
@@ -23,7 +22,8 @@ const prodConfig = {
         unitGammaControl: `unitGammaControlName@${domain}/unitGammaControl/latest/remoteEntry.js`,
         unitGammaMonitoring: `unitGammaMonitoringName@${domain}/unitGammaMonitoring/latest/remoteEntry.js`,
         unitDeltaMonitoring: `unitDeltaMonitoringName@${domain}/unitDeltaMonitoring/latest/remoteEntry.js`,
-        panelChartsExample: `panelChartsExampleName@${domain}/panelChartsExample/latest/remoteEntry.js`,
+        unitEpsilonMonitoring: `unitEpsilonMonitoringName@${domain}/unitEpsilonMonitoring/latest/remoteEntry.js`,
+        unitEpsilonControl: `unitEpsilonControlName@${domain}/unitEpsilonControl/latest/remoteEntry.js`,
       },
       shared: packageJson.dependencies,
     }),

@@ -18,8 +18,6 @@ const devConfig = {
     new ModuleFederationPlugin({
       name: "conatiner",
       remotes: {
-        balanceMonitoring:
-          "balanceMonitoringName@http://localhost:8086/remoteEntry.js",
         unitAlfaControl:
           "unitAlfaControlName@http://localhost:8081/remoteEntry.js",
         unitAlfaMonitoring:
@@ -34,8 +32,10 @@ const devConfig = {
           "unitGammaMonitoringName@http://localhost:8088/remoteEntry.js",
         unitDeltaMonitoring:
           "unitDeltaMonitoringName@http://localhost:8089/remoteEntry.js",
-        panelChartsExample:
-          "panelChartsExampleName@http://localhost:8083/remoteEntry.js",
+        unitEpsilonMonitoring:
+          "unitEpsilonMonitoringName@http://localhost:8090/remoteEntry.js",
+        unitEpsilonControl:
+          "unitEpsilonControlName@http://localhost:8091/remoteEntry.js",
       },
       shared: packageJson.dependencies,
     }),

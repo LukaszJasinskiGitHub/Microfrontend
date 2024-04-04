@@ -1,19 +1,18 @@
 import React from "react";
 import Stack from "@mui/material/Stack";
-import Divider from "@mui/material/Divider";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 import NavigationBar from "./components/NavigationBar";
 import UnitAlfaControlApp from "./components/UnitAlfaControlApp";
 import UnitBetaControlApp from "./components/UnitBetaControlApp";
-import PanelChartsExampleApp from "./components/PanelChartsExampleApp";
 import UnitAlfaMonitoringApp from "./components/UnitAlfaMonitoringApp";
 import UnitBetaMonitoringApp from "./components/UnitBetaMonitoringApp";
 import UnitGammaMonitoringApp from "./components/UnitGammaMonitoringApp";
 import UnitGammaControlApp from "./components/UnitGammaControlApp";
 import UnitDeltaMonitoringApp from "./components/UnitDeltaMonitoringApp";
-import BalanceMonitoringApp from "./components/BalanceMonitoringApp";
+import UnitEpsilonMonitoringApp from "./components/UnitEpsilonMonitoringApp";
+import UnitEpsilonControlApp from "./components/UnitEpsilonControlApp";
 
 import "./App.css";
 
@@ -30,18 +29,17 @@ export default () => {
           <Typography gutterBottom variant="h2" component="div">
             Panel Monitorowania
           </Typography>
-          {/* <PanelChartsExampleApp /> */}
           <Stack
             flexDirection="row"
             alignItems="center"
             justifyContent="center"
             flexWrap="wrap"
           >
-            <BalanceMonitoringApp />
             <UnitAlfaMonitoringApp />
             <UnitBetaMonitoringApp />
             <UnitGammaMonitoringApp />
             <UnitDeltaMonitoringApp />
+            <UnitEpsilonMonitoringApp />
           </Stack>
         </Stack>
 
@@ -58,6 +56,7 @@ export default () => {
             <UnitAlfaControlApp />
             <UnitBetaControlApp />
             <UnitGammaControlApp />
+            <UnitEpsilonControlApp />
           </Stack>
         </Stack>
       </Box>

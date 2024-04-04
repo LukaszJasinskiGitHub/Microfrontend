@@ -1,4 +1,4 @@
-import { mount } from "panelChartsExample/PanelChartsExampleApp";
+import { mount } from "unitEpsilonMonitoring/UnitEpsilonMonitoringApp";
 import React, { useRef, useEffect } from "react";
 
 export default () => {
