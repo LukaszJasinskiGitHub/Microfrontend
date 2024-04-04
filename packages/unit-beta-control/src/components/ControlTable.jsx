@@ -132,6 +132,7 @@ export default function ControlTable({ tableRows }) {
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
+        // sx={{ minWidth }}
         rows={data}
         loading={!data.length}
         columns={columns}
@@ -189,8 +190,6 @@ const columns = [
     field: "date",
     headerName: "Data",
     flex: 20,
-    // headerAlign: "center",
-    // align: "center",
   },
   {
     field: "price",
@@ -224,7 +223,7 @@ const columns = [
     field: "setCharge",
     headerName: "Zadaj wartość mocy ładownia pojazdu",
     editable: true,
-    flex: 18,
+    flex: 30,
     type: "number",
     headerAlign: "center",
     align: "center",

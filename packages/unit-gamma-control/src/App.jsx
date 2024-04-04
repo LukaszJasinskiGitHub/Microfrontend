@@ -44,7 +44,7 @@ export default () => {
       component="section"
       flexDirection="column"
       sx={{
-        width: 800,
+        width: 1600,
         border: "1px solid gray",
         p: 2,
         mb: 2,

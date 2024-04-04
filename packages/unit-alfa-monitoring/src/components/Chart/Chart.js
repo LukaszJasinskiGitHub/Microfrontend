@@ -64,7 +64,7 @@ export default function Chart() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          <strong>M1</strong> - laboratorium badawczo-dydaktyczne
+          <strong>M1</strong> - Mikrosieć „Lambda” we Włoszech
         </Typography>
         <LineChart
           width={780}
@@ -101,7 +101,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="ZSet"
-            name="Zasobnik zadane [kW]"
+            name="Zadane magazyn [kW]"
             stroke="#ab003c"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -109,7 +109,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="Z"
-            name="Zasobnik [kW]"
+            name="Magazyn [kW]"
             stroke="#ffc658"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -138,20 +138,8 @@ export default function Chart() {
             Generacja fotowoltaiczna <strong>PV1</strong>: 12 kWp
           </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Zasobnik energii <strong>Z1</strong>: 5 kWh
+            Magazyn energii <strong>Z1</strong>: 5 kWh
           </Typography>
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>B1</strong>: -500 MW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>G1</strong>: 4000 MW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>O1</strong>: 4500 MW
-          </Typography>
-          <Typography sx={{ fontSize: 18 }}>
-            Zasobnik <strong>Z1</strong>: 80 %
-          </Typography> */}
         </Stack>
       </Typography>
     </Box>

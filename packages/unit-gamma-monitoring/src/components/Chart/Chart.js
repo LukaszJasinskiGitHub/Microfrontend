@@ -67,7 +67,7 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          <strong>M3</strong> - Rye microgrid w Norwegii
+          <strong>M2</strong> - Mikrosieć „Rye” w Norwegii
         </Typography>
         <LineChart
           width={780}
@@ -109,28 +109,28 @@ export default function ChartC() {
           <Line
             type="monotone"
             dataKey="ZBSet"
-            name="Zadane zasobnik bateryjny [kW]"
+            name="Zadane magazyn bateryjny [kW]"
             stroke="#ffc658"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
             dataKey="ZWSet"
-            name="Zadane zasobnik wodorowy [kW]"
+            name="Zadane magazyn wodorowy [kW]"
             stroke="#EAB07B"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
             dataKey="ZB"
-            name="Zasobnik Bateryjny [kW]"
+            name="Magazyn Bateryjny [kW]"
             stroke="#4615b2"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
             dataKey="ZW"
-            name="Zasobnik Wodorowy [kW]"
+            name="Magazyn Wodorowy [kW]"
             stroke="#00a0b2"
             dot={{ r: 1 }}
           />

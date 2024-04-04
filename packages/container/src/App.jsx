@@ -36,8 +36,8 @@ export default () => {
             flexWrap="wrap"
           >
             <UnitAlfaMonitoringApp />
-            <UnitBetaMonitoringApp />
             <UnitGammaMonitoringApp />
+            <UnitBetaMonitoringApp />
             <UnitDeltaMonitoringApp />
             <UnitEpsilonMonitoringApp />
           </Stack>
@@ -54,8 +54,8 @@ export default () => {
             flexWrap="wrap"
           >
             <UnitAlfaControlApp />
-            <UnitBetaControlApp />
             <UnitGammaControlApp />
+            <UnitBetaControlApp />
             <UnitEpsilonControlApp />
           </Stack>
         </Stack>
