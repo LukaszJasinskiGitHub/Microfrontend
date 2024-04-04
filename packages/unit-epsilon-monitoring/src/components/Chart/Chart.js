@@ -30,13 +30,14 @@ export default function ChartC() {
     return {
       date: data[0],
       L: data[1],
-      GPV: data[2],
-      GW: data[3],
-      ZBSet: data[4],
-      ZWSet: data[5],
-      ZB: data[6],
-      ZW: data[7],
-      B: data[8],
+      pv1: data[2],
+      pv2: data[3],
+      pv3: data[4],
+      ZB1Set: data[5],
+      ZB2Set: data[6],
+      ZB1: data[7],
+      ZB2: data[8],
+      B: data[9],
     };
   });
 
@@ -67,7 +68,8 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          <strong>M3</strong> - Rye microgrid w Norwegii
+          <strong>M3</strong> - Mikrosieć „Robert Mondavi Institute's” w Stanach
+          Zjednoczonych
         </Typography>
         <LineChart
           width={780}
@@ -88,56 +90,63 @@ export default function ChartC() {
           <Line
             type="monotone"
             dataKey="L"
-            name="Odbiór [kW]"
+            name="Odbiór"
             stroke="#1769aa"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="GPV"
-            name="Generacja PV [kW]  zmienic nazwyyyyyyyyyyy"
+            dataKey="pv1"
+            name="PV1"
             stroke="#8884d8"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="GW"
-            name="Generacja Wiatr [kW]"
+            dataKey="pv2"
+            name="PV2"
             stroke="#82ca9d"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="ZBSet"
-            name="Zadane zasobnik bateryjny [kW]"
+            dataKey="pv3"
+            name="PV2"
             stroke="#ffc658"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="ZWSet"
-            name="Zadane zasobnik wodorowy [kW]"
+            dataKey="ZB1"
+            name="Zadane magazyn bateryjny 1"
             stroke="#EAB07B"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="ZB"
-            name="Zasobnik Bateryjny [kW]"
+            dataKey="ZB1Set"
+            name="Zadane magazyn bateryjny 2"
             stroke="#4615b2"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
-            dataKey="ZW"
-            name="Zasobnik Wodorowy [kW]"
+            dataKey="ZB2"
+            name="Magazyn Bateryjny 1"
             stroke="#00a0b2"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
+            dataKey="ZB2Set"
+            name="Magazyn Bateryjny 2"
+            stroke="#b6a0b2"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
             dataKey="B"
-            name="Bilans [kW]"
+            name="Bilans"
             stroke="#f50057"
             dot={{ r: 1 }}
           />

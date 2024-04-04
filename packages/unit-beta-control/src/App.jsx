@@ -56,7 +56,7 @@ export default () => {
         component="div"
         sx={{ mt: 2, fontSize: 30 }}
       >
-        Zasobnik <strong>M2</strong>
+        Magazyn <strong>M4</strong>
       </Typography>
       <Typography
         gutterBottom

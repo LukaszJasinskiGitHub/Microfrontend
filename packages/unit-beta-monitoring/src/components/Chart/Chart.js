@@ -64,7 +64,8 @@ export default function Chart() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          <strong>M2</strong> – prosument posiadający pojazd elektryczny
+          <strong>M4</strong> – Dom jednorodzinny z instalacją fotowoltaiczną i
+          pojazdem elektrycznym w Wielkiej Brytanii
         </Typography>
         <LineChart
           width={780}
@@ -85,7 +86,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="O"
-            name="Odbiór [kW]"
+            name="Odbiór"
             stroke="#8884d8"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -93,7 +94,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="G"
-            name="Generacja [kW]"
+            name="Generacja"
             stroke="#82ca9d"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -101,7 +102,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="PESet"
-            name="Pojazd elektryczny harmonogram [kW]"
+            name="Pojazd elektryczny zadany harmonogram"
             stroke="#ab003c"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -109,7 +110,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="PE"
-            name="Pojazd elektryczny ładowanie [kW]"
+            name="Pojazd elektryczny ładowanie"
             stroke="#ffc658"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}
@@ -117,7 +118,7 @@ export default function Chart() {
           <Line
             type="monotone"
             dataKey="B"
-            name="Bilans [kW]"
+            name="Bilans"
             stroke="#6DB0F1"
             dot={{ r: 1 }}
             activeDot={{ r: 6 }}

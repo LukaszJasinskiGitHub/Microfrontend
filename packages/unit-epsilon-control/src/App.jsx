@@ -33,7 +33,8 @@ export default () => {
           data[7],
           data[9],
           data[8],
-          data[10]
+          data[10],
+          data[11]
         );
       }),
     [parsedDataAll]
@@ -59,7 +60,7 @@ export default () => {
         component="div"
         sx={{ mt: 2, fontSize: 30 }}
       >
-        Zasobnik <strong>M5</strong>
+        Magazyn <strong>M3</strong>
       </Typography>
       <Typography
         gutterBottom

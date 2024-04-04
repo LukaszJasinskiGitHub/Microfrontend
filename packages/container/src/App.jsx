@@ -37,9 +37,9 @@ export default () => {
           >
             <UnitAlfaMonitoringApp />
             <UnitGammaMonitoringApp />
+            <UnitEpsilonMonitoringApp />
             <UnitBetaMonitoringApp />
             <UnitDeltaMonitoringApp />
-            <UnitEpsilonMonitoringApp />
           </Stack>
         </Stack>
 
@@ -55,8 +55,8 @@ export default () => {
           >
             <UnitAlfaControlApp />
             <UnitGammaControlApp />
-            <UnitBetaControlApp />
             <UnitEpsilonControlApp />
+            <UnitBetaControlApp />
           </Stack>
         </Stack>
       </Box>

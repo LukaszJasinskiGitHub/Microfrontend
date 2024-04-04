@@ -31,7 +31,7 @@ export default () => {
           data[5],
           data[6],
           data[7],
-          data[9],
+          data[9], //<-9
           data[8],
           data[10]
         );
@@ -59,7 +59,7 @@ export default () => {
         component="div"
         sx={{ mt: 2, fontSize: 30 }}
       >
-        Zasobnik <strong>M3</strong>
+        Magazyn <strong>M2</strong>
       </Typography>
       <Typography
         gutterBottom

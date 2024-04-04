@@ -49,6 +49,7 @@ export default function ChartC() {
       O15: data[18],
       PSum: data[19],
       OSum: data[20],
+      B: data[21],
     };
   });
 
@@ -81,8 +82,8 @@ export default function ChartC() {
           component="h2"
           sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
         >
-          <strong>M4</strong> - budynek wielorodzinny z instalacją
-          fotowoltaiczną
+          <strong>M5</strong> - Dom wielorodzinny z instalacjami
+          fotowoltaicznymi w Portugalii
         </Typography>
         <LineChart
           width={780}
@@ -97,38 +98,138 @@ export default function ChartC() {
         >
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
-          <YAxis padding={{ top: 30, bottom: 30 }} />
+          <YAxis padding={{ top: 30, bottom: 130 }} />
           <Tooltip />
           <Legend />
           <Line type="monotone" dataKey="PV1" stroke="#8884d8" dot={{ r: 1 }} />
           <Line type="monotone" dataKey="PV2" stroke="#82ca9d" dot={{ r: 1 }} />
           <Line type="monotone" dataKey="PV3" stroke="#ffc658" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O1" stroke="#EAB07B" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O2" stroke="#FFE4F6" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O3" stroke="#F6B4D5" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O4" stroke="#C7FEB8" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O5" stroke="#1769aa" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O6" stroke="#ab003c" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O7" stroke="#ff9100" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O8" stroke="#b26500" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O9" stroke="#834bff" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O10" stroke="#4615b2" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O11" stroke="#14a37f" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O12" stroke="#ab003c" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O13" stroke="#f50057" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O14" stroke="#8ab200" dot={{ r: 1 }} />
-          <Line type="monotone" dataKey="O15" stroke="#00a0b2" dot={{ r: 1 }} />
+          <Line
+            type="monotone"
+            dataKey="O1"
+            name="Odbiorca1"
+            stroke="#EAB07B"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O2"
+            name="Odbiorca2"
+            stroke="#FFE4F6"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O3"
+            name="Odbiorca3"
+            stroke="#F6B4D5"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O4"
+            name="Odbiorca4"
+            stroke="#C7FEB8"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O5"
+            name="Odbiorca5"
+            stroke="#1769aa"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O6"
+            name="Odbiorca6"
+            stroke="#ab003c"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O7"
+            name="Odbiorca7"
+            stroke="#ff9100"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O8"
+            name="Odbiorca8"
+            stroke="#b26500"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O9"
+            name="Odbiorca9"
+            stroke="#834bff"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O10"
+            name="Odbiorca10"
+            stroke="#4615b2"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O11"
+            name="Odbiorca11"
+            stroke="#14a37f"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O12"
+            name="Odbiorca12"
+            stroke="#ab003c"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O13"
+            name="Odbiorca13"
+            stroke="#f50057"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O14"
+            name="Odbiorca14"
+            stroke="#8ab200"
+            dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="O15"
+            name="Odbiorca15"
+            stroke="#00a0b2"
+            dot={{ r: 1 }}
+          />
           <Line
             type="monotone"
             dataKey="PSum"
+            name="PV Łącznie"
             stroke="#b2a300"
             dot={{ r: 1 }}
           />
           <Line
             type="monotone"
             dataKey="OSum"
+            name="Odbiór Łącznie"
             stroke="#357a38"
             dot={{ r: 1 }}
+          />
+          <Line
+            type="monotone"
+            dataKey="B"
+            name="Bilans"
+            stroke="#6DB0F1"
+            dot={{ r: 1 }}
+            activeDot={{ r: 6 }}
           />
         </LineChart>
       </Stack>
