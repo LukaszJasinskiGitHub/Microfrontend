@@ -141,6 +141,7 @@ export default function ControlTable({ tableRows }) {
         onCellKeyDown={handleCellKeyDown}
         cellModesModel={cellModesModel}
         onCellEditStop={handleCellEditStop}
+        columnVisibilityModel={{ id: false }}
         onCellE
         onCellModesModelChange={(model) => setCellModesModel(model)}
         slots={{

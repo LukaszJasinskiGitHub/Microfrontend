@@ -141,6 +141,7 @@ export default function ControlTable({ tableRows }) {
         onCellKeyDown={handleCellKeyDown}
         cellModesModel={cellModesModel}
         onCellEditStop={handleCellEditStop}
+        columnVisibilityModel={{ id: false }}
         onCellE
         onCellModesModelChange={(model) => setCellModesModel(model)}
         slots={{
@@ -186,6 +187,7 @@ const columns = [
     width: 0,
     headerAlign: "center",
     align: "center",
+    hide: true,
   },
   {
     field: "date",
