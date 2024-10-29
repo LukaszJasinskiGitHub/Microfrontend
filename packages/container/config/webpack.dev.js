@@ -16,7 +16,7 @@ const devConfig = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "conatiner",
+      name: "container",
       remotes: {
         unitAlfaControl:
           "unitAlfaControlName@http://localhost:8081/remoteEntry.js",

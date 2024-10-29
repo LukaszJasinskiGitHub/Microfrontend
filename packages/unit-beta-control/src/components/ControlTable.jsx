@@ -132,7 +132,6 @@ export default function ControlTable({ tableRows }) {
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
-        // sx={{ minWidth }}
         rows={data}
         loading={!data.length}
         columns={columns}
