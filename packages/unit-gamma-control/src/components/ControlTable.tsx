@@ -55,7 +55,7 @@ const columns: GridColDef[] = [
   },
   {
     field: "chargeLevelB",
-    headerName: "SOC zasobnik bateryjny",
+    headerName: "SOC zasobnik bateryjny [%]",
     flex: 25,
     type: "number",
     headerAlign: "center",
@@ -63,7 +63,7 @@ const columns: GridColDef[] = [
   },
   {
     field: "setChargeB",
-    headerName: "Zadaj moc magazyn bateryjny",
+    headerName: "Zadaj moc magazyn bateryjny [%]",
     editable: true,
     flex: 28,
     type: "number",
@@ -72,7 +72,7 @@ const columns: GridColDef[] = [
   },
   {
     field: "chargeLevelW",
-    headerName: "SOC magazyn wodorowy",
+    headerName: "SOC magazyn wodorowy [%]",
     flex: 25,
     type: "number",
     headerAlign: "center",
@@ -80,7 +80,7 @@ const columns: GridColDef[] = [
   },
   {
     field: "setChargeW",
-    headerName: "Zadaj moc magazyn wodorowy",
+    headerName: "Zadaj moc magazyn wodorowy [%]",
     editable: true,
     flex: 28,
     type: "number",

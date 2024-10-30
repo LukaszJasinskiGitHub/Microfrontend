@@ -14,7 +14,7 @@ const prodConfig = {
       name: "unitEpsilonControlName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitEpsilonControlApp": "./src/bootstrap.js",
+        "./UnitEpsilonControlApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),
