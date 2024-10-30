@@ -18,7 +18,7 @@ const devConfig = {
       name: "unitBetaMonitoringName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitBetaMonitoringApp": "./src/bootstrap.js",
+        "./UnitBetaMonitoringApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),

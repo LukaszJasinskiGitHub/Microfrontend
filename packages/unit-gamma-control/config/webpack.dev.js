@@ -18,7 +18,7 @@ const devConfig = {
       name: "unitGammaControlName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitGammaControlApp": "./src/bootstrap.js",
+        "./UnitGammaControlApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),
