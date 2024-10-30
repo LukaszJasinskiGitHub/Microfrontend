@@ -14,7 +14,7 @@ const prodConfig = {
       name: "unitBetaControlName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitBetaControlApp": "./src/bootstrap.js",
+        "./UnitBetaControlApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),
