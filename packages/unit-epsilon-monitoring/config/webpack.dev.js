@@ -18,7 +18,7 @@ const devConfig = {
       name: "unitEpsilonMonitoringName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitEpsilonMonitoringApp": "./src/bootstrap.js",
+        "./UnitEpsilonMonitoringApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),

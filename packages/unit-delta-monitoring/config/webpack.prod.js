@@ -14,7 +14,7 @@ const prodConfig = {
       name: "unitDeltaMonitoringName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitDeltaMonitoringApp": "./src/bootstrap.js",
+        "./UnitDeltaMonitoringApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),

@@ -14,7 +14,7 @@ const prodConfig = {
       name: "unitGammaMonitoringName",
       filename: "remoteEntry.js",
       exposes: {
-        "./UnitGammaMonitoringApp": "./src/bootstrap.js",
+        "./UnitGammaMonitoringApp": "./src/bootstrap.tsx",
       },
       shared: packageJson.dependencies,
     }),
