@@ -1,41 +1,52 @@
-import React from "react";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
-import Box from "@mui/material/Box";
-import {
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  LineChart,
-  Line,
-} from "recharts";
+import React, { useState, useEffect } from "react";
+import Papa from "papaparse";
+import { Box, Stack, Typography } from "@mui/material";
+import { XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, } from "recharts";
 
 import { dataChart } from "./dataChart";
-import Papa from "papaparse";
+
+export interface ParsedDataInterface {
+  date: string;
+  load: string | number;
+  generation: string | number;
+  setCharge: string | number;
+  chargeLevel: string | number;
+  balance: string | number;
+}
+
+enum ParsedDataKeys {
+  DATE = "date",
+  LOAD = "load",
+  GENERATION = "generation",
+  SET_CHARGE = "setCharge",
+  CHARGE_LEVEL = "chargeLevel",
+  BALANCE = "balance"
+}
+
+const dotProps = { r: 1 };
+const activeDotProps = { r: 6 };
+const lineType = "monotone";
 
 export default function Chart() {
-  const [parsedDataAll, setParsedDataAll] = React.useState([]);
+  const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     Papa.parse(dataChart, {
       complete: function (results) {
-        setParsedDataAll(results.data);
+        const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
+          // filtruje elementy, których pierwszy element to ''
+          date: item[0],
+          load: Number(item[1]),
+          generation: Number(item[2]),
+          setCharge: Number(item[3]),
+          chargeLevel: Number(item[4]),
+          balance: Number(item[5]),
+        }));
+
+        setParsedData(transformedData);
       },
     });
   }, []);
-
-  const correctData = parsedDataAll.map((data) => {
-    return {
-      date: data[0],
-      O: data[1],
-      G: data[2],
-      PESet: data[3],
-      PE: data[4],
-      B: data[5],
-    };
-  });
 
   return (
     <Box
@@ -45,115 +56,84 @@ export default function Chart() {
         width: 800,
         height: 700,
         border: "1px solid gray",
-        p: 2,
-        mb: 2,
-        mr: 2,
-        boxShadow:
-          "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
+        p: 2, mb: 2, mr: 2,
+        boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
-      <Stack
-        component="section"
-        flexDirection="column"
-        justifyContent="center"
-        alignItems="center"
-        sx={{ mb: 3, p: 0 }}
-      >
+      <Stack component="section" flexDirection="column" justifyContent="center" alignItems="center" sx={{ mb: 3, p: 0 }}>
         <Typography
-          variant="h4"
-          component="h2"
-          sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
-        >
+          variant="h4" component="h2" sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}>
           <strong>M4</strong> – Dom jednorodzinny z instalacją fotowoltaiczną i
           pojazdem elektrycznym w Wielkiej Brytanii
         </Typography>
-        <LineChart
-          width={780}
-          height={400}
-          data={correctData}
-          margin={{
-            top: 5,
-            right: 30,
-            left: 0,
-            bottom: 5,
-          }}
-        >
+
+        <LineChart width={780} height={400} data={parsedData} margin={{ top: 5, right: 30, left: 0, bottom: 5, }}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="date" />
-          <YAxis padding={{ top: 0, bottom: 30 }} />
+          <XAxis dataKey={ParsedDataKeys.DATE} />
+          <YAxis domain={['dataMin', 'auto']} padding={{ top: 0, bottom: 10 }} allowDataOverflow={false} />
           <Tooltip />
           <Legend />
+
           <Line
-            type="monotone"
-            dataKey="O"
-            name="Odbiór"
+            name="Odbiór [kW]"
+            dataKey={ParsedDataKeys.LOAD}
             stroke="#8884d8"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="G"
             name="Generacja"
+            dataKey={ParsedDataKeys.GENERATION}
+            type="monotone"
             stroke="#82ca9d"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="PESet"
             name="Pojazd elektryczny zadany harmonogram"
+            dataKey={ParsedDataKeys.SET_CHARGE}
             stroke="#ab003c"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="PE"
             name="Pojazd elektryczny ładowanie"
+            dataKey={ParsedDataKeys.CHARGE_LEVEL}
             stroke="#ffc658"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="B"
             name="Bilans"
+            dataKey={ParsedDataKeys.BALANCE}
             stroke="#6DB0F1"
-            dot={{ r: 1 }}
-            activeDot={{ r: 6 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
         </LineChart>
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
-        <Stack
-          component="section"
-          flexDirection="column"
-          justifyContent="center"
-          sx={{ p: 0 }}
-        >
+        <Stack component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
             Odbiór o średnim rocznym zapotrzebowaniu:
             <strong>11 kWh/dzień</strong>
           </Typography>
+
           <Typography sx={{ pb: 1, fontSize: 18 }}>
             Ładowarka pojazdów elektrycznych: <strong>3 kW</strong>
           </Typography>
+
           <Typography sx={{ pb: 1, fontSize: 18 }}>
             Generacja fotowoltaiczna: <strong>3,3 kWp</strong>
           </Typography>
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>B1</strong>: -500 kW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>G1</strong>: 4000 kW
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>O1</strong>: 4500 kW
-          </Typography>
-          <Typography sx={{ fontSize: 18 }}>
-            Zasobnik <strong>Z1</strong>: 80 %
-          </Typography> */}
         </Stack>
       </Typography>
     </Box>

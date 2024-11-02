@@ -1,45 +1,65 @@
-import React from "react";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
-import Box from "@mui/material/Box";
-import {
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  LineChart,
-  Line,
-} from "recharts";
+import React, { useState, useEffect } from "react";
+import Papa from "papaparse";
+import { Box, Stack, Typography } from "@mui/material";
+import { XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, } from "recharts";
 
 import { dataChart } from "./dataChart";
-import Papa from "papaparse";
+
+export interface ParsedDataInterface {
+  date: string;
+  load: string | number;
+  generationPV1: string | number;
+  generationPV2: string | number;
+  generationPV3: string | number;
+  setCharge1: string | number;
+  setCharge2: string | number;
+  chargeLevel1: string | number;
+  chargeLevel2: string | number;
+  balance: string | number;
+}
+
+enum ParsedDataKeys {
+  DATE = "date",
+  LOAD = "load",
+  GENERATION_PV1 = "generationPV1",
+  GENERATION_PV2 = "generationPV2",
+  GENERATION_PV3 = "generationPV3",
+  SET_CHARGE1 = "setCharge1",
+  SET_CHARGE2 = "setCharge2",
+  CHARGE_LEVEL1 = "chargeLevel1",
+  CHARGE_LEVEL2 = "chargeLevel2",
+  BALANCE = "balance"
+}
+
 
 export default function ChartC() {
-  const [parsedDataAll, setParsedDataAll] = React.useState([]);
+  const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     Papa.parse(dataChart, {
       complete: function (results) {
-        setParsedDataAll(results.data);
+        const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
+          // filtruje elementy, których pierwszy element to ''
+          date: item[0],
+          load: Number(item[1]),
+          generationPV1: Number(item[2]),
+          generationPV2: Number(item[3]),
+          generationPV3: Number(item[4]),
+          setCharge1: Number(item[5]),
+          setCharge2: Number(item[6]),
+          chargeLevel1: Number(item[7]),
+          chargeLevel2: Number(item[8]),
+          balance: Number(item[9]),
+        }));
+
+        setParsedData(transformedData);
       },
     });
   }, []);
 
-  const correctData = parsedDataAll.map((data) => {
-    return {
-      date: data[0],
-      L: data[1],
-      pv1: data[2],
-      pv2: data[3],
-      pv3: data[4],
-      ZB1Set: data[5],
-      ZB2Set: data[6],
-      ZB1: data[7],
-      ZB2: data[8],
-      B: data[9],
-    };
-  });
+  const dotProps = { r: 1 };
+  const activeDotProps = { r: 6 };
+  const lineType = "monotone";
 
   return (
     <Box
@@ -49,106 +69,101 @@ export default function ChartC() {
         width: 800,
         height: 700,
         border: "1px solid gray",
-        p: 2,
-        mb: 2,
-        mr: 2,
-        boxShadow:
-          "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
+        p: 2, mb: 2, mr: 2,
+        boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
-      <Stack
-        component="section"
-        flexDirection="column"
-        justifyContent="center"
-        alignItems="center"
-        sx={{ mb: 3, p: 0 }}
-      >
-        <Typography
-          variant="h4"
-          component="h2"
-          sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}
-        >
-          <strong>M3</strong> - Mikrosieć „Robert Mondavi Institute's” w Stanach
-          Zjednoczonych
+      <Stack component="section" flexDirection="column" justifyContent="center" alignItems="center" sx={{ mb: 3, p: 0 }}>
+        <Typography variant="h4" component="h2" sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}>
+          <strong>M3</strong> - Mikrosieć „Robert Mondavi Institute's” w Stanach Zjednoczonych
         </Typography>
-        <LineChart
-          width={780}
-          height={400}
-          data={correctData}
-          margin={{
-            top: 5,
-            right: 30,
-            left: 0,
-            bottom: 5,
-          }}
-        >
+
+        <LineChart width={780} height={400} data={parsedData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="date" />
-          <YAxis padding={{ top: 30, bottom: 120 }} />
+          <XAxis dataKey={ParsedDataKeys.DATE} />
+          <YAxis domain={['dataMin', 'auto']} padding={{ top: 10, bottom: 0 }} allowDataOverflow={false} />
           <Tooltip />
           <Legend />
+
           <Line
-            type="monotone"
-            dataKey="L"
+            dataKey={ParsedDataKeys.LOAD}
             name="Odbiór"
             stroke="#1769aa"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="pv1"
+            dataKey={ParsedDataKeys.GENERATION_PV1}
             name="PV1"
             stroke="#8884d8"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="pv2"
+            dataKey={ParsedDataKeys.GENERATION_PV2}
             name="PV2"
             stroke="#82ca9d"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="pv3"
+            dataKey={ParsedDataKeys.GENERATION_PV3}
             name="PV2"
             stroke="#ffc658"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="ZB1"
+            dataKey={ParsedDataKeys.SET_CHARGE1}
             name="Zadane magazyn bateryjny 1"
             stroke="#EAB07B"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="ZB1Set"
+            dataKey={ParsedDataKeys.SET_CHARGE2}
             name="Zadane magazyn bateryjny 2"
             stroke="#4615b2"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="ZB2"
+            dataKey={ParsedDataKeys.CHARGE_LEVEL1}
             name="Magazyn Bateryjny 1"
             stroke="#00a0b2"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="ZB2Set"
+            dataKey={ParsedDataKeys.CHARGE_LEVEL2}
             name="Magazyn Bateryjny 2"
             stroke="#b6a0b2"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
+
           <Line
-            type="monotone"
-            dataKey="B"
+            dataKey={ParsedDataKeys.BALANCE}
             name="Bilans"
             stroke="#f50057"
-            dot={{ r: 1 }}
+            type={lineType}
+            dot={dotProps}
+            activeDot={activeDotProps}
           />
         </LineChart>
       </Stack>
