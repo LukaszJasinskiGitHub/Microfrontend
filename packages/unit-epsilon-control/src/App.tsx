@@ -13,9 +13,9 @@ export interface ParsedDataInterface {
   price: string;
   temperature: string;
   load: string;
-  generationPV1: string;
-  generationPV2: string;
-  generationPV3: string;
+  generationPV1a: string | number;
+  generationPV1b: string | number;
+  generationPV2: string | number;
   setChargeB1: string | number;
   setChargeB2: string | number;
   chargeLevelB1: string | number;
@@ -35,9 +35,9 @@ export default () => {
           price: item[2],
           temperature: item[3],
           load: item[4],
-          generationPV1: item[5],
-          generationPV2: item[6],
-          generationPV3: item[7],
+          generationPV1a: item[5],
+          generationPV1b: item[6],
+          generationPV2: item[7],
           setChargeB1: item[8],
           setChargeB2: item[9],
           chargeLevelB1: item[10],
@@ -50,8 +50,8 @@ export default () => {
   }, []);
 
   const tableRows = useMemo(() => parsedDataAll && parsedDataAll.map((data) => {
-    const { id, date, price, temperature, load, generationPV1, generationPV2, generationPV3, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2 } = data;
-    return createRowData(id, date, price, temperature, load, generationPV1, generationPV2, generationPV3, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2);
+    const { id, date, price, temperature, load, generationPV1a, generationPV1b, generationPV2, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2 } = data;
+    return createRowData(id, date, price, temperature, load, generationPV1a, generationPV1b, generationPV2, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2);
   }), [parsedDataAll]
   );
 

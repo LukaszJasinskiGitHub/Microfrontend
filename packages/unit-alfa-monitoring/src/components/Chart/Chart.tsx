@@ -125,11 +125,11 @@ export default function Chart() {
           </Typography>
 
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja fotowoltaiczna <strong>PV1</strong>: 12 kWp
+            Generacja fotowoltaiczna: <strong>12 kWp</strong>
           </Typography>
 
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Magazyn energii <strong>Z1</strong>: 5 kWh
+            Bateryjny magazyn: <strong>5 kWh / 2 kW</strong>
           </Typography>
         </Stack>
       </Typography>

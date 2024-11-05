@@ -104,7 +104,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.GENERATION_WIND}
-            name="Generacja Wiatr [kW]"
+            name="Generacja wiatr [kW]"
             stroke="#82ca9d"
             type={lineType}
             dot={dotProps}
@@ -131,7 +131,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.CHARGE_LEVEL1}
-            name="Magazyn Bateryjny [kW]"
+            name="Magazyn bateryjny [kW]"
             stroke="#4615b2"
             type={lineType}
             dot={dotProps}
@@ -140,7 +140,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.CHARGE_LEVEL2}
-            name="Magazyn Wodorowy [kW]"
+            name="Magazyn wodorowy [kW]"
             stroke="#00a0b2"
             type={lineType}
             dot={dotProps}
@@ -159,28 +159,25 @@ export default function ChartC() {
       </Stack>
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
         <Stack component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>G1-G3</strong> – jednofazowe instalacje
-          </Typography>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>O1-O15</strong> – poszczególni odbiorcy w budynku
-            wielorodzinnym
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Mieszkania 1 do 15 <strong>O1-O15</strong>: 500 kW
+            Odbiór o charakterze <strong>gospodarstw domowych</strong>
           </Typography>
+
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>B1</strong>: -500 MW
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>G1</strong>: 0 MW
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>O1</strong>: 500 kW
-          </Typography> */}
-          {/* <Typography sx={{ fontSize: 18 }}>
-            Zasobnik <strong>Z1</strong>: brak
-          </Typography> */}
+            Generacja fotowoltaiczna PV: <strong>86.4 kWp</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja wiatrowa: <strong>225 kW</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Bateryjny magazyn energii: <strong>550 kWh / 330 kWh</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Wodorowy magazyn energii: <strong>elektrolizer 5 kW</strong> oraz <strong>ogniwo paliwowe 3.33 MWh</strong>
+          </Typography>
         </Stack>
       </Typography>
     </Box>

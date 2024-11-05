@@ -90,7 +90,7 @@ export default function ChartC() {
         setParsedData(transformedData);
       },
     });
-  }, []);
+  }, [dataChart]);
 
   const dotProps = { r: 1 };
   const activeDotProps = { r: 6 };
@@ -101,10 +101,7 @@ export default function ChartC() {
       component="section"
       flexDirection="column"
       sx={{
-        width: 800,
-        height: 700,
-        border: "1px solid gray",
-        p: 2, mb: 2, mr: 2,
+        width: 800, height: 700, border: "1px solid gray", p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
@@ -112,6 +109,7 @@ export default function ChartC() {
         <Typography variant="h4" component="h2" sx={{ pb: 2, textTransform: "uppercase", textAlign: "center" }}>
           <strong>M5</strong> - Dom wielorodzinny z instalacjami fotowoltaicznymi w Portugalii
         </Typography>
+
         <LineChart width={780} height={400} data={parsedData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey={ParsedDataKeys.DATE} />
@@ -121,7 +119,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.GENERATION_PV1}
-            name="PV1"
+            name="Generacja PV1 [kW]"
             stroke="#8884d8"
             type={lineType}
             dot={dotProps}
@@ -130,7 +128,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.GENERATION_PV2}
-            name="PV2"
+            name="Generacja PV2 [kW]"
             stroke="#82ca9d"
             type={lineType}
             dot={dotProps}
@@ -139,7 +137,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.GENERATION_PV3}
-            name="PV3"
+            name="Generacja PV3 [kW]"
             stroke="#ffc658"
             type={lineType}
             dot={dotProps}
@@ -148,7 +146,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD1}
-            name="Odbiorca1"
+            name="Odbiorca1 [kW]"
             stroke="#EAB07B"
             type={lineType}
             dot={dotProps}
@@ -157,7 +155,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD2}
-            name="Odbiorca2"
+            name="Odbiorca2 [kW]"
             stroke="#FFE4F6"
             type={lineType}
             dot={dotProps}
@@ -166,7 +164,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD3}
-            name="Odbiorca3"
+            name="Odbiorca3 [kW]"
             stroke="#F6B4D5"
             type={lineType}
             dot={dotProps}
@@ -175,7 +173,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD4}
-            name="Odbiorca4"
+            name="Odbiorca4 [kW]"
             stroke="#C7FEB8"
             type={lineType}
             dot={dotProps}
@@ -184,7 +182,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD5}
-            name="Odbiorca5"
+            name="Odbiorca5 [kW]"
             stroke="#1769aa"
             type={lineType}
             dot={dotProps}
@@ -193,7 +191,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD6}
-            name="Odbiorca6"
+            name="Odbiorca6 [kW]"
             stroke="#ab003c"
             type={lineType}
             dot={dotProps}
@@ -202,7 +200,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD7}
-            name="Odbiorca7"
+            name="Odbiorca7 [kW]"
             stroke="#ff9100"
             type={lineType}
             dot={dotProps}
@@ -211,7 +209,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD8}
-            name="Odbiorca8"
+            name="Odbiorca8 [kW]"
             stroke="#b26500"
             type={lineType}
             dot={dotProps}
@@ -220,7 +218,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD9}
-            name="Odbiorca9"
+            name="Odbiorca9 [kW]"
             stroke="#834bff"
             type={lineType}
             dot={dotProps}
@@ -229,7 +227,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD10}
-            name="Odbiorca10"
+            name="Odbiorca10 [kW]"
             stroke="#4615b2"
             type={lineType}
             dot={dotProps}
@@ -238,7 +236,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD11}
-            name="Odbiorca11"
+            name="Odbiorca11 [kW]"
             stroke="#14a37f"
             type={lineType}
             dot={dotProps}
@@ -247,7 +245,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD12}
-            name="Odbiorca12"
+            name="Odbiorca12 [kW]"
             stroke="#ab003c"
             type={lineType}
             dot={dotProps}
@@ -256,7 +254,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD13}
-            name="Odbiorca13"
+            name="Odbiorca13 [kW]"
             stroke="#f50057"
             type={lineType}
             dot={dotProps}
@@ -265,7 +263,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD14}
-            name="Odbiorca14"
+            name="Odbiorca14 [kW]"
             stroke="#8ab200"
             type={lineType}
             dot={dotProps}
@@ -274,7 +272,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD15}
-            name="Odbiorca15"
+            name="Odbiorca15 [kW]"
             stroke="#00a0b2"
             type={lineType}
             dot={dotProps}
@@ -283,7 +281,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.GENERATION_SUMMARY}
-            name="PV Łącznie"
+            name="PV Łącznie [kW]"
             stroke="#b2a300"
             type={lineType}
             dot={dotProps}
@@ -292,7 +290,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD_SUMMARY}
-            name="Odbiór Łącznie"
+            name="Odbiór Łącznie [kW]"
             stroke="#357a38"
             type={lineType}
             dot={dotProps}
@@ -301,7 +299,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.BALANCE}
-            name="Bilans"
+            name="Bilans [kW]"
             stroke="#6DB0F1"
             type={lineType}
             dot={dotProps}
@@ -309,17 +307,16 @@ export default function ChartC() {
           />
         </LineChart>
       </Stack>
+
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
-        <Stack
-          component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
+        <Stack component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>G1-G3</strong> – jednofazowe instalacje
-          </Typography>
-          <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>O1-O15</strong> – poszczególni odbiorcy w budynku
-            wielorodzinnym
+            Odbiór o charakterze <strong>komunalnym w budynku z 15 rodzinami</strong>
           </Typography>
 
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja fotowoltaiczna PV1-PV3: <strong>jednofazowe instalacje </strong>
+          </Typography>
         </Stack>
       </Typography>
     </Box>

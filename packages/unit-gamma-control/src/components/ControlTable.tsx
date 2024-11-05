@@ -10,6 +10,7 @@ const columns: GridColDef[] = [
     width: 0,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "date",
@@ -17,27 +18,31 @@ const columns: GridColDef[] = [
     flex: 15,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "price",
     headerName: "Cena [zł]",
-    flex: 13,
+    flex: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "temperature",
     headerName: "Temp (°C)",
-    flex: 13,
+    flex: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "load",
     headerName: "Odbiór [kW]",
-    flex: 15,
+    flex: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "generationPV",
@@ -45,13 +50,15 @@ const columns: GridColDef[] = [
     flex: 15,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "generationW",
-    headerName: "Generacja Wiatr [kW]",
-    flex: 15,
+    headerName: "Generacja wiatr [kW]",
+    flex: 18,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "chargeLevelB",
@@ -60,6 +67,7 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setChargeB",
@@ -69,6 +77,7 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "chargeLevelW",
@@ -77,6 +86,7 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setChargeW",
@@ -86,6 +96,7 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
 ];
 
@@ -98,7 +109,8 @@ const ControlTable = ({ tableRows }: { tableRows: ParsedDataInterface[] }) => {
       <DataGrid
         rows={tableRows}
         columns={columns}
-        sx={{ minWidth: 1600 }}
+        disableColumnMenu
+        sx={{ minWidth: 1800 }}
         loading={!tableRows.length}
         pageSizeOptions={[5, 10, 15, 20]}
         columnVisibilityModel={{ id: false }}

@@ -46,7 +46,7 @@ export default function Chart() {
         setParsedData(transformedData);
       },
     });
-  }, []);
+  }, [dataChart]);
 
   return (
     <Box
@@ -54,7 +54,7 @@ export default function Chart() {
       flexDirection="column"
       sx={{
         width: 800,
-        height: 700,
+        height: 770,
         border: "1px solid gray",
         p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
@@ -70,7 +70,7 @@ export default function Chart() {
         <LineChart width={780} height={400} data={parsedData} margin={{ top: 5, right: 30, left: 0, bottom: 5, }}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey={ParsedDataKeys.DATE} />
-          <YAxis domain={['dataMin', 'auto']} padding={{ top: 0, bottom: 10 }} allowDataOverflow={false} />
+          <YAxis domain={['dataMin', 'auto']} padding={{ top: -60, bottom: 10 }} allowDataOverflow={false} />
           <Tooltip />
           <Legend />
 
@@ -84,7 +84,7 @@ export default function Chart() {
           />
 
           <Line
-            name="Generacja"
+            name="Generacja [kW]"
             dataKey={ParsedDataKeys.GENERATION}
             type="monotone"
             stroke="#82ca9d"
@@ -93,7 +93,7 @@ export default function Chart() {
           />
 
           <Line
-            name="Pojazd elektryczny zadany harmonogram"
+            name="Pojazd elektryczny zadany harmonogram [kW]"
             dataKey={ParsedDataKeys.SET_CHARGE}
             stroke="#ab003c"
             type={lineType}
@@ -102,7 +102,7 @@ export default function Chart() {
           />
 
           <Line
-            name="Pojazd elektryczny ładowanie"
+            name="Pojazd elektryczny ładowanie [kW]"
             dataKey={ParsedDataKeys.CHARGE_LEVEL}
             stroke="#ffc658"
             type={lineType}
@@ -111,7 +111,7 @@ export default function Chart() {
           />
 
           <Line
-            name="Bilans"
+            name="Bilans [kW]"
             dataKey={ParsedDataKeys.BALANCE}
             stroke="#6DB0F1"
             type={lineType}
@@ -123,8 +123,7 @@ export default function Chart() {
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
         <Stack component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór o średnim rocznym zapotrzebowaniu:
-            <strong>11 kWh/dzień</strong>
+            Odbiór o średnim rocznym zapotrzebowaniu: <strong>11 kWh/dzień</strong>
           </Typography>
 
           <Typography sx={{ pb: 1, fontSize: 18 }}>

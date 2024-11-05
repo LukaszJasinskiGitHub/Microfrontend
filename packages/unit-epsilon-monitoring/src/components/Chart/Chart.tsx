@@ -8,9 +8,9 @@ import { dataChart } from "./dataChart";
 export interface ParsedDataInterface {
   date: string;
   load: string | number;
-  generationPV1: string | number;
+  generationPV1a: string | number;
+  generationPV1b: string | number;
   generationPV2: string | number;
-  generationPV3: string | number;
   setCharge1: string | number;
   setCharge2: string | number;
   chargeLevel1: string | number;
@@ -21,9 +21,9 @@ export interface ParsedDataInterface {
 enum ParsedDataKeys {
   DATE = "date",
   LOAD = "load",
-  GENERATION_PV1 = "generationPV1",
+  GENERATION_PV1a = "generationPV1a",
+  GENERATION_PV1b = "generationPV2b",
   GENERATION_PV2 = "generationPV2",
-  GENERATION_PV3 = "generationPV3",
   SET_CHARGE1 = "setCharge1",
   SET_CHARGE2 = "setCharge2",
   CHARGE_LEVEL1 = "chargeLevel1",
@@ -31,6 +31,7 @@ enum ParsedDataKeys {
   BALANCE = "balance"
 }
 
+// TODO: change headers PV1a... in data file
 
 export default function ChartC() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
@@ -66,10 +67,7 @@ export default function ChartC() {
       component="section"
       flexDirection="column"
       sx={{
-        width: 800,
-        height: 700,
-        border: "1px solid gray",
-        p: 2, mb: 2, mr: 2,
+        width: 800, height: 770, border: "1px solid gray", p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
@@ -87,7 +85,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.LOAD}
-            name="Odbiór"
+            name="Odbiór [kW]"
             stroke="#1769aa"
             type={lineType}
             dot={dotProps}
@@ -95,8 +93,8 @@ export default function ChartC() {
           />
 
           <Line
-            dataKey={ParsedDataKeys.GENERATION_PV1}
-            name="PV1"
+            dataKey={ParsedDataKeys.GENERATION_PV1a}
+            name="Generacja PV1a [kW]"
             stroke="#8884d8"
             type={lineType}
             dot={dotProps}
@@ -104,8 +102,8 @@ export default function ChartC() {
           />
 
           <Line
-            dataKey={ParsedDataKeys.GENERATION_PV2}
-            name="PV2"
+            dataKey={ParsedDataKeys.GENERATION_PV1b}
+            name="Generacja PV1b [kW]"
             stroke="#82ca9d"
             type={lineType}
             dot={dotProps}
@@ -113,8 +111,8 @@ export default function ChartC() {
           />
 
           <Line
-            dataKey={ParsedDataKeys.GENERATION_PV3}
-            name="PV2"
+            dataKey={ParsedDataKeys.GENERATION_PV2}
+            name="Generacja PV2 [kW]"
             stroke="#ffc658"
             type={lineType}
             dot={dotProps}
@@ -123,7 +121,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.SET_CHARGE1}
-            name="Zadane magazyn bateryjny 1"
+            name="Zadane magazyn bateryjny 1 [kW]"
             stroke="#EAB07B"
             type={lineType}
             dot={dotProps}
@@ -132,7 +130,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.SET_CHARGE2}
-            name="Zadane magazyn bateryjny 2"
+            name="Zadane magazyn bateryjny 2 [kW]"
             stroke="#4615b2"
             type={lineType}
             dot={dotProps}
@@ -141,7 +139,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.CHARGE_LEVEL1}
-            name="Magazyn Bateryjny 1"
+            name="Magazyn Bateryjny 1 [kW]"
             stroke="#00a0b2"
             type={lineType}
             dot={dotProps}
@@ -150,7 +148,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.CHARGE_LEVEL2}
-            name="Magazyn Bateryjny 2"
+            name="Magazyn Bateryjny 2 [kW]"
             stroke="#b6a0b2"
             type={lineType}
             dot={dotProps}
@@ -159,7 +157,7 @@ export default function ChartC() {
 
           <Line
             dataKey={ParsedDataKeys.BALANCE}
-            name="Bilans"
+            name="Bilans [kW]"
             stroke="#f50057"
             type={lineType}
             dot={dotProps}
@@ -167,35 +165,32 @@ export default function ChartC() {
           />
         </LineChart>
       </Stack>
+
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1 }}>
-        <Stack
-          component="section"
-          flexDirection="column"
-          justifyContent="center"
-          sx={{ p: 0 }}
-        >
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>G1-G3</strong> – jednofazowe instalacje
-          </Typography>
+        <Stack component="section" flexDirection="column" justifyContent="center" sx={{ p: 0 }}>
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            <strong>O1-O15</strong> – poszczególni odbiorcy w budynku
-            wielorodzinnym
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Mieszkania 1 do 15 <strong>O1-O15</strong>: 500 kW
+            Odbiór o charakterze <strong>budynków uniwersyteckich</strong>
           </Typography>
+
           <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Bilans <strong>B1</strong>: -500 MW
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Generacja <strong>G1</strong>: 0 MW
-          </Typography> */}
-          {/* <Typography sx={{ pb: 1, fontSize: 18 }}>
-            Odbiór <strong>O1</strong>: 500 kW
-          </Typography> */}
-          {/* <Typography sx={{ fontSize: 18 }}>
-            Zasobnik <strong>Z1</strong>: brak
-          </Typography> */}
+            Generacja fotowoltaiczna PV1a: <strong>60 kWp</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja fotowoltaiczna PV1b: <strong>60 kWp</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Generacja fotowoltaiczna PV2: <strong>80 kWp</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Bateryjny magazyn energii 1: <strong>130 kWh / 200 kW</strong>
+          </Typography>
+
+          <Typography sx={{ pb: 1, fontSize: 18 }}>
+            Bateryjny magazyn energii 2: <strong>130 kWh / 200 kW</strong>
+          </Typography>
         </Stack>
       </Typography>
     </Box>
