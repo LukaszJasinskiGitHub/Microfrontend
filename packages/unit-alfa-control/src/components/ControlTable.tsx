@@ -9,11 +9,13 @@ const columns: GridColDef[] = [
     width: 0,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "date",
     headerName: "Data",
     flex: 25,
+    sortable: false
   },
   {
     field: "price",
@@ -21,6 +23,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "temperature",
@@ -28,6 +31,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "load",
@@ -35,6 +39,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "generation",
@@ -42,6 +47,7 @@ const columns: GridColDef[] = [
     flex: 22,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "chargeLevel",
@@ -50,6 +56,7 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setCharge",
@@ -59,6 +66,7 @@ const columns: GridColDef[] = [
     headerAlign: "center",
     align: "center",
     editable: true,
+    sortable: false
   },
 ];
 
@@ -71,6 +79,7 @@ const ControlTable = ({ tableRows }: { tableRows: ParsedDataInterface[] }) => {
         sx={{ minWidth: 1400 }}
         rows={tableRows}
         columns={columns}
+        disableColumnMenu
         loading={!tableRows.length}
         disableRowSelectionOnClick
         pageSizeOptions={[5, 10, 15, 20]}

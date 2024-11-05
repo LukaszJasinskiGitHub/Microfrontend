@@ -39,12 +39,11 @@ export default () => {
     });
   }, []);
 
-  const tableRows = useMemo(() => parsedDataAll && parsedDataAll.map((data, index) => {
+  const tableRows = useMemo(() => parsedDataAll && parsedDataAll.map((data) => {
     const { id, date, price, temperature, load, generation, setCharge } = data;
 
     return createRowData(id, date, price, temperature, load, generation, setCharge);
-  }), [parsedDataAll]
-  );
+  }), [parsedDataAll]);
 
   return (
     <Box
@@ -62,9 +61,9 @@ export default () => {
       </Typography>
 
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 1, mb: 3, fontSize: 16 }}>
-        Wartość wyjściowa naładowania{" "} ???
-        {/* <strong>{tableRows[0]?.chargeLevel}%</strong> */}
+        Wartość wyjściowa naładowania: <strong>80%</strong>
       </Typography>
+
       {tableRows && <ControlTable tableRows={tableRows} />}
     </Box>
   );

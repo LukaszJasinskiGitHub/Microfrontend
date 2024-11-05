@@ -10,11 +10,13 @@ const columns: GridColDef[] = [
     width: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "date",
     headerName: "Data",
     flex: 20,
+    sortable: false
   },
   {
     field: "price",
@@ -22,6 +24,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "temperature",
@@ -29,6 +32,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "load",
@@ -36,6 +40,7 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "generation",
@@ -43,15 +48,17 @@ const columns: GridColDef[] = [
     flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setCharge",
-    headerName: "Zadaj wartość mocy ładownia pojazdu [%]",
+    headerName: "Zadaj moc ładownia pojazdu [%]",
     editable: true,
     flex: 30,
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
 ];
 
@@ -62,8 +69,9 @@ const ControlTable = ({ tableRows }: { tableRows: ParsedDataInterface[] }) => {
     <div style={{ height: 550, width: "100%", overflowX: 'scroll' }}>
       <DataGrid
         rows={tableRows}
-        loading={!tableRows.length}
         columns={columns}
+        disableColumnMenu
+        loading={!tableRows.length}
         pageSizeOptions={[5, 10, 15, 20, 100]}
         columnVisibilityModel={{ id: false }}
         localeText={{

@@ -10,55 +10,63 @@ const columns: GridColDef[] = [
     width: 0,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "date",
     headerName: "Data",
-    flex: 15,
+    flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "price",
     headerName: "Cena [zł]",
-    flex: 13,
+    flex: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "temperature",
     headerName: "Temp (°C)",
-    flex: 13,
+    flex: 10,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "load",
     headerName: "Odbiór [kW]",
-    flex: 15,
+    flex: 13,
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
-    field: "generationPV1",
-    headerName: "PV1",
-    flex: 10,
+    field: "generationPV1a",
+    headerName: "Generacja PV1a [kW]",
+    flex: 20,
     headerAlign: "center",
     align: "center",
+    sortable: false
+  },
+  {
+    field: "generationPV1b",
+    headerName: "Generacja PV1b [kW]",
+    flex: 20,
+    headerAlign: "center",
+    align: "center",
+    sortable: false
   },
   {
     field: "generationPV2",
-    headerName: "PV2",
-    flex: 10,
+    headerName: "Generacja PV2 [kW]",
+    flex: 20,
     headerAlign: "center",
     align: "center",
-  },
-  {
-    field: "generationPV3",
-    headerName: "PV3",
-    flex: 10,
-    headerAlign: "center",
-    align: "center",
+    sortable: false
   }, {
     field: "chargeLevelB1",
     headerName: "SOC Magazyn Bateryjny 1 [%]",
@@ -66,15 +74,17 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setChargeB1",
     headerName: "Zadaj moc magazyn bateryjny 1 [%]",
     editable: true,
-    flex: 28,
+    flex: 30,
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "chargeLevelB2",
@@ -83,15 +93,17 @@ const columns: GridColDef[] = [
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
   {
     field: "setChargeB2",
     headerName: "Zadaj moc magazyn bateryjny 2 [%]",
     editable: true,
-    flex: 28,
+    flex: 30,
     type: "number",
     headerAlign: "center",
     align: "center",
+    sortable: false
   },
 
 ];
@@ -102,10 +114,11 @@ const ControlTable = ({ tableRows }: { tableRows: ParsedDataInterface[] }) => {
   return (
     <div style={{ height: 550, width: "100%", overflowX: 'scroll' }}>
       <DataGrid
-        sx={{ minWidth: 1800 }}
+        sx={{ minWidth: 1950 }}
         rows={tableRows}
-        loading={!tableRows.length}
         columns={columns}
+        disableColumnMenu
+        loading={!tableRows.length}
         columnVisibilityModel={{ id: false }}
         localeText={{
           MuiTablePagination: {
