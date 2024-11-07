@@ -1,0 +1,9 @@
+declare module "unitAlfaControl/UnitAlfaControlApp";
+declare module "unitAlfaMonitoring/UnitAlfaMonitoringApp";
+declare module "unitBetaControl/UnitBetaControlApp";
+declare module "unitBetaMonitoring/UnitBetaMonitoringApp";
+declare module "unitDeltaMonitoring/UnitDeltaMonitoringApp";
+declare module "unitEpsilonControl/UnitEpsilonControlApp";
+declare module "unitEpsilonMonitoring/UnitEpsilonMonitoringApp";
+declare module "unitGammaControl/UnitGammaControlApp";
+declare module "unitGammaMonitoring/UnitGammaMonitoringApp";

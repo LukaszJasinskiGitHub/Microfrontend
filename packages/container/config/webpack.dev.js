@@ -7,11 +7,18 @@ const devConfig = {
   mode: "development",
   output: {
     publicPath: "http://localhost:8080/",
+    crossOriginLoading: "anonymous",
   },
   devServer: {
     port: 8080,
     historyApiFallback: {
       index: "index.html",
+    },
+    client: {
+      overlay: {
+        warnings: false, // Disable warnings overlay
+        errors: false, // Disable errors overlay
+      },
     },
   },
   plugins: [

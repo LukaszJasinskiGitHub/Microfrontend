@@ -1,10 +1,32 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import ReactDOM from "react-dom/client";
 
 import App from "./App";
+import ErrorBoundary from "./utils/ErrorBoundary";
 
-export const mount = (el) => {
-  ReactDOM.render(<App />, el);
+let rootInstance: ReactDOM.Root | null = null;
+
+export const mount = (el: Element | null) => {
+  if (!el) return;
+
+  // Check if a root instance already exists
+  if (!rootInstance) {
+    rootInstance = ReactDOM.createRoot(el);
+  }
+
+  rootInstance.render(
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  );
+};
+
+// Clean up the root instance if unmounting is required
+export const unmount = () => {
+  if (rootInstance) {
+    rootInstance.unmount();
+    rootInstance = null; // Reset for future remounts
+  }
 };
 
 if (process.env.NODE_ENV === "development") {

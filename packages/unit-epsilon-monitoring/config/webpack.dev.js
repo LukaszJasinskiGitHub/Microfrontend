@@ -8,10 +8,20 @@ const devConfig = {
   mode: "development",
   output: {
     publicPath: "http://localhost:8090/",
+    crossOriginLoading: "anonymous",
   },
   devServer: {
     port: 8090,
     historyApiFallback: true,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+    },
+    client: {
+      overlay: {
+        warnings: false, // Disable warnings overlay
+        errors: false, // Disable errors overlay
+      },
+    },
   },
   plugins: [
     new ModuleFederationPlugin({

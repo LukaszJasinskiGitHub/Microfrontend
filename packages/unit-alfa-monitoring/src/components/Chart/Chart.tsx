@@ -29,6 +29,7 @@ const lineType = "monotone";
 
 export default function Chart() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
+  // throw new Error('Błąd w mikrofrontendzie!');
 
   useEffect(() => {
     Papa.parse(dataChart, {
