@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { ParsedDataInterface } from "../App";
 
@@ -82,8 +82,8 @@ const ControlTable = ({ tableRows }: { tableRows: ParsedDataInterface[] }) => {
         disableColumnMenu
         loading={!tableRows.length}
         disableRowSelectionOnClick
-        pageSizeOptions={[5, 10, 15, 20]}
         columnVisibilityModel={{ id: false }}
+        pageSizeOptions={[5, 10, 15, 20, 100]}
         localeText={{
           MuiTablePagination: {
             labelRowsPerPage: "Pozycje na stronie",
