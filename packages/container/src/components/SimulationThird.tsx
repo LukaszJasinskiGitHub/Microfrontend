@@ -1,5 +1,4 @@
-
-import React, { useEffect, useRef } from 'react';
+import React, { useRef, useEffect } from "react";
 import { useLocation } from 'react-router-dom';
 
 import { mount as mountUnitAlpha, unmount as unmountUnitAlpha } from 'unitAlfaMonitoring/UnitAlfaMonitoringApp';  // Zaimportuj mount z mikrofrontendu UnitAlpha

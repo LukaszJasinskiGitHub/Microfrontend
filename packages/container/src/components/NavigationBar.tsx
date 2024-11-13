@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { AppBar, Button, Box, Toolbar, IconButton, Typography, Menu, Container, MenuItem } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import MonitorHeartIcon from "@mui/icons-material/MonitorHeart";
 import { useNavigate } from 'react-router-dom';
+
 import { RoutesVars } from "../constants/constRoutes";
 
 const pages = [
@@ -14,7 +15,7 @@ const pages = [
 const NavigationBar = () => {
   const navigate = useNavigate();
 
-  const [anchorElNav, setAnchorElNav] = React.useState(null);
+  const [anchorElNav, setAnchorElNav] = useState(null);
 
   const handleOpenNavMenu = (event: any) => { setAnchorElNav(event.currentTarget); };
   const handleCloseNavMenu = (route: string) => { setAnchorElNav(null); navigate(route); };

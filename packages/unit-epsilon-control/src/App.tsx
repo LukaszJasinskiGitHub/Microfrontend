@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
+import React, { useEffect, useMemo, useState, FC } from "react";
+import { Box, Button, Typography } from "@mui/material";
 import Papa from "papaparse";
 
 import ControlTable from "./components/ControlTable";
@@ -22,12 +21,17 @@ export interface ParsedDataInterface {
   chargeLevelB2: string | number;
 }
 
-export default () => {
-  const [parsedDataAll, setParsedDataAll] = useState<ParsedDataInterface[]>([]);
+export interface AppProps {
+  simulateError?: boolean;
+}
+
+const App: FC<AppProps> = ({ simulateError }) => {
+  const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
+  const [throwError, setThrowError] = useState(false)
 
   useEffect(() => {
     Papa.parse(dataControl, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           id: item[0],
@@ -44,16 +48,22 @@ export default () => {
           chargeLevelB2: item[11],
         }));
 
-        setParsedDataAll(transformedData);
+        setParsedData(transformedData);
       },
     });
   }, []);
 
-  const tableRows = useMemo(() => parsedDataAll && parsedDataAll.map((data) => {
+  const tableRows = useMemo(() => parsedData && parsedData.map((data) => {
     const { id, date, price, temperature, load, generationPV1a, generationPV1b, generationPV2, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2 } = data;
     return createRowData(id, date, price, temperature, load, generationPV1a, generationPV1b, generationPV2, setChargeB1, setChargeB2, chargeLevelB1, chargeLevelB2);
-  }), [parsedDataAll]
+  }), [parsedData]
   );
+
+  const handleSimulateError = () => {
+    setThrowError(true)
+  }
+
+  if (throwError) { throw new Error('Błąd w mikrofrontendzie unit-epsilon-control!'); }
 
   return (
     <Box
@@ -82,6 +92,17 @@ export default () => {
       </Typography>
 
       {tableRows && <ControlTable tableRows={tableRows} />}
+
+      {simulateError && (<Button
+        variant='contained'
+        color="error"
+        sx={{ mx: 1, mt: 3 }}
+        onClick={handleSimulateError}
+      >
+        Symuluj awarię mikrofrontendu
+      </Button>)}
     </Box>
   );
 };
+
+export default App;

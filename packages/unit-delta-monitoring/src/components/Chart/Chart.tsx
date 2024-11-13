@@ -56,11 +56,11 @@ enum ParsedDataKeys {
 }
 
 export default function ChartC() {
-  const [parsedData, setParsedData] = useState([]);
+  const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
   useEffect(() => {
     Papa.parse(dataChart, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           date: item[0],

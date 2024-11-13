@@ -29,15 +29,13 @@ enum ParsedDataKeys {
   CHARGE_LEVEL2 = "chargeLevel2",
   BALANCE = "balance"
 }
-// Data;Odbiór;Generacja PV;Generacja Wiatr;Zadane magazyn bateryjny;
-// Zadane magazyn wodoru;Magazyn bateryjny;Magazyn Wodorowy;Bilans
 
 export default function ChartC() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
   useEffect(() => {
     Papa.parse(dataChart, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           date: item[0],
@@ -65,10 +63,7 @@ export default function ChartC() {
       component="section"
       flexDirection="column"
       sx={{
-        width: 800,
-        height: 700,
-        border: "1px solid gray",
-        p: 2, mb: 2, mr: 2,
+        width: 800, height: 700, border: "1px solid gray", p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >

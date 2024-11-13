@@ -1,12 +1,19 @@
-
-import React, { useEffect, useRef } from 'react';
+import React, { useRef, useEffect } from "react";
 import { useLocation } from 'react-router-dom';
+import { Box } from '@mui/material';
 
 import { mount as mountUnitAlpha, unmount as unmountUnitAlpha } from 'unitAlfaMonitoring/UnitAlfaMonitoringApp';  // Zaimportuj mount z mikrofrontendu UnitAlpha
 import { mount as mountUnitBeta, unmount as unmountUnitBeta } from 'unitBetaMonitoring/UnitBetaMonitoringApp';    // Zaimportuj mount z mikrofrontendu UnitBeta
 import { RoutesVars } from '../constants/constRoutes';
-import { Box } from '@mui/material';
 
+
+const unitAlfaMonitoringProp = {
+  simulateError: true
+};
+
+const unitBetaMonitoringProp = {
+  simulateError: true
+};
 
 const SimulationFirst = () => {
   const location = useLocation()
@@ -15,18 +22,18 @@ const SimulationFirst = () => {
 
   useEffect(() => {
     if (refAlpha.current) {
-      mountUnitAlpha(refAlpha.current); // Montowanie UnitAlpha
+      mountUnitAlpha(refAlpha.current, unitAlfaMonitoringProp);
     }
     if (refBeta.current) {
-      mountUnitBeta(refBeta.current); // Montowanie UnitBeta
+      mountUnitBeta(refBeta.current, unitBetaMonitoringProp);
     }
 
     return () => {
       if (refAlpha.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
-        unmountUnitAlpha(refAlpha.current); // Odmontowywanie UnitAlpha
+        unmountUnitAlpha(refAlpha.current);
       }
       if (refBeta.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
-        unmountUnitBeta(refBeta.current); // Odmontowywanie UnitBeta
+        unmountUnitBeta(refBeta.current);
       }
     };
   }, [location.pathname]);

@@ -1,12 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import ControlTable from "./components/ControlTable";
+import React, { useEffect, useMemo, useState, FC } from "react";
+import { Button, Typography, Box } from "@mui/material";
 import Papa from "papaparse";
 
+import ControlTable from "./components/ControlTable";
 import { dataControl } from "./data/dataControl";
 import { createRowData } from "./components/utils";
-import { Button } from "@mui/material";
 
 export interface ParsedDataInterface {
   id: string | number;
@@ -19,13 +17,17 @@ export interface ParsedDataInterface {
   chargeLevel: string | number;
 }
 
-export default () => {
+export interface AppProps {
+  simulateError?: boolean;
+}
+
+const App: FC<AppProps> = ({ simulateError }) => {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
-  const [simulateError, setSimulateError] = useState(false)
+  const [throwError, setThrowError] = useState(false)
 
   useEffect(() => {
     Papa.parse(dataControl, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           id: item[0],
@@ -50,27 +52,20 @@ export default () => {
   }), [parsedData]);
 
   const handleSimulateError = () => {
-    // throw new Error('Błąd w mikrofrontendzie!');
-    setSimulateError(true)
+    setThrowError(true)
   }
 
-  if (simulateError) { throw new Error('Błąd w mikrofrontendzie!'); }
+  if (throwError) { throw new Error('Błąd w mikrofrontendzie unit-alfa-control!'); }
 
   return (
     <Box
       component="section"
       flexDirection="column"
       sx={{
-        maxWidth: 1400,
-        border: "1px solid gray",
-        p: 2,
-        mb: 2,
-        mr: 2,
+        maxWidth: 1400, border: "1px solid gray", p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
-      <Button variant='contained' sx={{ margin: 2 }} onClick={handleSimulateError}>Symuluj Error</Button>
-
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 2, fontSize: 30 }}>
         Magazyn <strong>M1</strong>
       </Typography>
@@ -81,6 +76,17 @@ export default () => {
       </Typography>
 
       {tableRows && <ControlTable tableRows={tableRows} />}
+
+      {simulateError && (<Button
+        variant='contained'
+        color="error"
+        sx={{ mx: 1, mt: 3 }}
+        onClick={handleSimulateError}
+      >
+        Symuluj awarię mikrofrontendu
+      </Button>)}
     </Box>
   );
 };
+
+export default App;
