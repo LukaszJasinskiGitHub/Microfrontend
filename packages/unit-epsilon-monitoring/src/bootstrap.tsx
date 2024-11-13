@@ -10,7 +10,7 @@ export const mount = (el: Element | null) => {
   if (!el) return;
 
   // Check if a root instance already exists
-  if (!rootInstance) {
+  if (!rootInstance || !el.hasChildNodes()) {
     rootInstance = ReactDOM.createRoot(el);
   }
 

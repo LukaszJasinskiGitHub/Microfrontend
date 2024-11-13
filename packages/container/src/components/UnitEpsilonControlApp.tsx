@@ -1,12 +1,21 @@
-import { mount } from "unitEpsilonControl/UnitEpsilonControlApp";
+import { mount, unmount } from "unitEpsilonControl/UnitEpsilonControlApp";
 import React, { useRef, useEffect } from "react";
+import { RoutesVars } from "../constants/constRoutes";
 
 export default () => {
   const ref = useRef(null);
 
   useEffect(() => {
-    mount(ref.current);
-  }, []);
+    if (ref.current) {
+      mount(ref.current);
+    }
+
+    return () => {
+      if (ref.current && location.pathname !== RoutesVars.HOME) {
+        unmount(ref.current); // Odmontowywanie
+      }
+    };
+  }, [location.pathname]);
 
   return <div ref={ref} />;
 };

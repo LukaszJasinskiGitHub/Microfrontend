@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import SimulationFirst from "./components/SimulationFirst";
 import ErrorBoundary from "./utils/ErrorBoundary";
 
 // Select the root DOM element where the app will be mounted
