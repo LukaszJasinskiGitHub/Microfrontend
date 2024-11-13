@@ -6,6 +6,7 @@ import Papa from "papaparse";
 
 import { dataControl } from "./data/dataControl";
 import { createRowData } from "./components/utils";
+import { Button } from "@mui/material";
 
 export interface ParsedDataInterface {
   id: string | number;
@@ -20,6 +21,7 @@ export interface ParsedDataInterface {
 
 export default () => {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
+  const [simulateError, setSimulateError] = useState(false)
 
   useEffect(() => {
     Papa.parse(dataControl, {
@@ -47,6 +49,12 @@ export default () => {
     return createRowData(id, date, price, temperature, load, generation, setCharge, chargeLevel);
   }), [parsedData]);
 
+  const handleSimulateError = () => {
+    // throw new Error('Błąd w mikrofrontendzie!');
+    setSimulateError(true)
+  }
+
+  if (simulateError) { throw new Error('Błąd w mikrofrontendzie!'); }
 
   return (
     <Box
@@ -61,6 +69,8 @@ export default () => {
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
+      <Button variant='contained' sx={{ margin: 2 }} onClick={handleSimulateError}>Symuluj Error</Button>
+
       <Typography gutterBottom variant="h2" component="div" sx={{ mt: 2, fontSize: 30 }}>
         Magazyn <strong>M1</strong>
       </Typography>
