@@ -1,5 +1,6 @@
-import { mount, unmount } from "unitGammaControl/UnitGammaControlApp";
 import React, { useRef, useEffect } from "react";
+
+import { mount, unmount } from "unitGammaControl/UnitGammaControlApp";
 import { RoutesVars } from "../constants/constRoutes";
 
 export default () => {
@@ -12,7 +13,7 @@ export default () => {
 
     return () => {
       if (ref.current && location.pathname !== RoutesVars.HOME) {
-        unmount(ref.current); // Odmontowywanie
+        unmount(ref.current);
       }
     };
   }, [location.pathname]);

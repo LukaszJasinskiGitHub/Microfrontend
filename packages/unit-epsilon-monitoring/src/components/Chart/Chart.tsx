@@ -22,7 +22,7 @@ enum ParsedDataKeys {
   DATE = "date",
   LOAD = "load",
   GENERATION_PV1a = "generationPV1a",
-  GENERATION_PV1b = "generationPV2b",
+  GENERATION_PV1b = "generationPV1b",
   GENERATION_PV2 = "generationPV2",
   SET_CHARGE1 = "setCharge1",
   SET_CHARGE2 = "setCharge2",
@@ -38,14 +38,14 @@ export default function ChartC() {
 
   useEffect(() => {
     Papa.parse(dataChart, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           date: item[0],
           load: Number(item[1]),
-          generationPV1: Number(item[2]),
-          generationPV2: Number(item[3]),
-          generationPV3: Number(item[4]),
+          generationPV1a: Number(item[2]),
+          generationPV1b: Number(item[3]),
+          generationPV2: Number(item[4]),
           setCharge1: Number(item[5]),
           setCharge2: Number(item[6]),
           chargeLevel1: Number(item[7]),
@@ -56,7 +56,7 @@ export default function ChartC() {
         setParsedData(transformedData);
       },
     });
-  }, []);
+  }, [dataChart]);
 
   const dotProps = { r: 1 };
   const activeDotProps = { r: 6 };

@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
+import React, { useEffect, useMemo, useState, FC } from "react";
+import { Button, Typography, Box } from "@mui/material";
 import Papa from "papaparse";
 
 import ControlTable from "./components/ControlTable";
@@ -17,12 +16,18 @@ export interface ParsedDataInterface {
   setCharge: string | number;
 }
 
-export default () => {
+export interface AppProps {
+  simulateError?: boolean;
+}
+
+const App: FC<AppProps> = ({ simulateError }) => {
   const [parsedDataAll, setParsedDataAll] = useState<ParsedDataInterface[]>([]);
+  const [throwError, setThrowError] = useState(false)
+
 
   useEffect(() => {
     Papa.parse(dataControl, {
-      complete: function (results) {
+      complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           // filtruje elementy, których pierwszy element to ''
           id: item[0],
@@ -45,14 +50,18 @@ export default () => {
     return createRowData(id, date, price, temperature, load, generation, setCharge);
   }), [parsedDataAll]);
 
+  const handleSimulateError = () => {
+    setThrowError(true)
+  }
+
+  if (throwError) { throw new Error('Błąd w mikrofrontendzie unit-beta-control!'); }
+
   return (
     <Box
       component="section"
       flexDirection="column"
       sx={{
-        width: 1400,
-        border: "1px solid gray",
-        p: 2, mb: 2, mr: 2,
+        width: 1400, border: "1px solid gray", p: 2, mb: 2, mr: 2,
         boxShadow: "0px 3px 1px -2px rgb(0 0 0 / 20%), 0px 2px 2px 0px rgb(0 0 0 / 14%), 0px 1px 5px 0px rgb(0 0 0 / 12%)",
       }}
     >
@@ -65,6 +74,17 @@ export default () => {
       </Typography>
 
       {tableRows && <ControlTable tableRows={tableRows} />}
+
+      {simulateError && (<Button
+        variant='contained'
+        color="error"
+        sx={{ mx: 1, mt: 3 }}
+        onClick={handleSimulateError}
+      >
+        Symuluj awarię mikrofrontendu
+      </Button>)}
     </Box>
   );
 };
+
+export default App;

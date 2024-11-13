@@ -1,12 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import App from "./App";
+import App, { AppProps } from "./App";
 import ErrorBoundary from "./utils/ErrorBoundary";
 
 let rootInstance: ReactDOM.Root | null = null;
 
-export const mount = (el: Element | null) => {
+export const mount = (el: Element | null, props: AppProps = { simulateError: false }) => {
   if (!el) return;
 
   // Check if a root instance already exists
@@ -16,7 +16,7 @@ export const mount = (el: Element | null) => {
 
   rootInstance.render(
     <ErrorBoundary>
-      <App />
+      <App {...props} />
     </ErrorBoundary>
   );
 };
@@ -33,6 +33,6 @@ if (process.env.NODE_ENV === "development") {
   const devRoot = document.querySelector("#_unit-gamma-control-dev-root");
 
   if (devRoot) {
-    mount(devRoot);
+    mount(devRoot, { simulateError: false });
   }
 }

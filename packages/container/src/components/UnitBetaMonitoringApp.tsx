@@ -1,5 +1,6 @@
-import { mount, unmount } from "unitBetaMonitoring/UnitBetaMonitoringApp";
 import React, { useRef, useEffect } from "react";
+
+import { mount, unmount } from "unitBetaMonitoring/UnitBetaMonitoringApp";
 import { RoutesVars } from "../constants/constRoutes";
 
 export default () => {
