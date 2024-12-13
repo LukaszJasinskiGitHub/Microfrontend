@@ -19,13 +19,35 @@ const prodConfig = {
         unitAlfaMonitoring: `unitAlfaMonitoringName@${domain}/unitAlfaMonitoring/latest/remoteEntry.js`,
         unitBetaControl: `unitBetaControlName@${domain}/unitBetaControl/latest/remoteEntry.js`,
         unitBetaMonitoring: `unitBetaMonitoringName@${domain}/unitBetaMonitoring/latest/remoteEntry.js`,
+        unitDeltaMonitoring: `unitDeltaMonitoringName@${domain}/unitDeltaMonitoring/latest/remoteEntry.js`,
+        unitEpsilonControl: `unitEpsilonControlName@${domain}/unitEpsilonControl/latest/remoteEntry.js`,
+        unitEpsilonMonitoring: `unitEpsilonMonitoringName@${domain}/unitEpsilonMonitoring/latest/remoteEntry.js`,
         unitGammaControl: `unitGammaControlName@${domain}/unitGammaControl/latest/remoteEntry.js`,
         unitGammaMonitoring: `unitGammaMonitoringName@${domain}/unitGammaMonitoring/latest/remoteEntry.js`,
-        unitDeltaMonitoring: `unitDeltaMonitoringName@${domain}/unitDeltaMonitoring/latest/remoteEntry.js`,
-        unitEpsilonMonitoring: `unitEpsilonMonitoringName@${domain}/unitEpsilonMonitoring/latest/remoteEntry.js`,
-        unitEpsilonControl: `unitEpsilonControlName@${domain}/unitEpsilonControl/latest/remoteEntry.js`,
       },
-      shared: packageJson.dependencies,
+      // shared: packageJson.dependencies,
+      shared: {
+        react: {
+          singleton: true,
+          requiredVersion: packageJson.dependencies.react,
+        },
+        "react-dom": {
+          singleton: true,
+          requiredVersion: packageJson.dependencies["react-dom"],
+        },
+        "@mui/material": {
+          singleton: true,
+          requiredVersion: packageJson.dependencies["@mui/material"],
+        },
+        "@emotion/react": {
+          singleton: true,
+          requiredVersion: packageJson.dependencies["@emotion/react"],
+        },
+        "@emotion/styled": {
+          singleton: true,
+          requiredVersion: packageJson.dependencies["@emotion/styled"],
+        },
+      },
     }),
   ],
 };
