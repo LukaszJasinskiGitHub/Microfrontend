@@ -3,7 +3,7 @@ import Papa from "papaparse";
 import { Box, Stack, Typography } from "@mui/material";
 import { XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, } from "recharts";
 
-import { dataChart } from "./dataChart";
+import { dataChart } from "../../data/dataChart";
 
 export interface ParsedDataInterface {
   date: string;
