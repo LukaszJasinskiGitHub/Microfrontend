@@ -67,7 +67,6 @@ const App = () => {
             <Route path="*" element={<MissingRoute />} />
           </Routes>
         </Suspense>
-
       </Box>
 
     </BrowserRouter>
