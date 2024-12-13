@@ -6,18 +6,18 @@ import LinearProgress from "@mui/material/LinearProgress";
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import NavigationBar from "./components/NavigationBar";
-const UnitAlfaControlApp = lazy(() => import("./components/UnitAlfaControlApp"));
-const UnitBetaControlApp = lazy(() => import("./components/UnitBetaControlApp"));
-const UnitAlfaMonitoringApp = lazy(() => import("./components/UnitAlfaMonitoringApp"));
-const UnitBetaMonitoringApp = lazy(() => import("./components/UnitBetaMonitoringApp"));
-const UnitGammaMonitoringApp = lazy(() => import("./components/UnitGammaMonitoringApp"));
-const UnitGammaControlApp = lazy(() => import("./components/UnitGammaControlApp"));
-const UnitDeltaMonitoringApp = lazy(() => import("./components/UnitDeltaMonitoringApp"));
-const UnitEpsilonMonitoringApp = lazy(() => import("./components/UnitEpsilonMonitoringApp"));
-const UnitEpsilonControlApp = lazy(() => import("./components/UnitEpsilonControlApp"));
-const SimulationFirst = lazy(() => import("./components/SimulationFirst"));
-const SimulationSecond = lazy(() => import("./components/SimulationSecond"));
-const SimulationThird = lazy(() => import("./components/SimulationThird"));
+// const UnitAlfaControlApp = lazy(() => import("./components/UnitAlfaControlApp"));
+// const UnitBetaControlApp = lazy(() => import("./components/UnitBetaControlApp"));
+// const UnitAlfaMonitoringApp = lazy(() => import("./components/UnitAlfaMonitoringApp"));
+// const UnitBetaMonitoringApp = lazy(() => import("./components/UnitBetaMonitoringApp"));
+// const UnitGammaMonitoringApp = lazy(() => import("./components/UnitGammaMonitoringApp"));
+// const UnitGammaControlApp = lazy(() => import("./components/UnitGammaControlApp"));
+// const UnitDeltaMonitoringApp = lazy(() => import("./components/UnitDeltaMonitoringApp"));
+// const UnitEpsilonMonitoringApp = lazy(() => import("./components/UnitEpsilonMonitoringApp"));
+// const UnitEpsilonControlApp = lazy(() => import("./components/UnitEpsilonControlApp"));
+// const SimulationFirst = lazy(() => import("./components/SimulationFirst"));
+// const SimulationSecond = lazy(() => import("./components/SimulationSecond"));
+// const SimulationThird = lazy(() => import("./components/SimulationThird"));
 
 import "./App.css";
 import { RoutesVars } from "./constants/constRoutes";
@@ -42,28 +42,28 @@ const App = () => {
                 <Stack flexDirection="column" alignItems="center">
                   <Typography variant="h2">Panel Monitorowania</Typography>
                   <Stack flexDirection="row" alignItems="center" justifyContent="center" flexWrap="wrap">
-                    <UnitAlfaMonitoringApp />
+                    {/* <UnitAlfaMonitoringApp />
                     <UnitGammaMonitoringApp />
                     <UnitEpsilonMonitoringApp />
                     <UnitBetaMonitoringApp />
-                    <UnitDeltaMonitoringApp />
+                    <UnitDeltaMonitoringApp /> */}
                   </Stack>
                 </Stack>
 
                 <Stack flexDirection="column" alignItems="center" sx={{ mt: 8 }}>
                   <Typography variant="h2">Panel Sterowania</Typography>
                   <Stack flexDirection="row" alignItems="center" justifyContent="center" flexWrap="wrap">
-                    <UnitAlfaControlApp />
+                    {/* <UnitAlfaControlApp />
                     <UnitGammaControlApp />
                     <UnitEpsilonControlApp />
-                    <UnitBetaControlApp />
+                    <UnitBetaControlApp /> */}
                   </Stack>
                 </Stack>
               </Box>
             } />
-            <Route path={RoutesVars.SIMULATION_FIRST} element={<SimulationFirst key="SimulationFirst" />} />
+            {/* <Route path={RoutesVars.SIMULATION_FIRST} element={<SimulationFirst key="SimulationFirst" />} />
             <Route path={RoutesVars.SIMULATION_SECOND} element={<SimulationSecond key="SimulationSecond" />} />
-            <Route path={RoutesVars.SIMULATION_THIRD} element={<SimulationThird key="SimulationThird" />} />
+            <Route path={RoutesVars.SIMULATION_THIRD} element={<SimulationThird key="SimulationThird" />} /> */}
             <Route path="*" element={<MissingRoute />} />
           </Routes>
         </Suspense>
