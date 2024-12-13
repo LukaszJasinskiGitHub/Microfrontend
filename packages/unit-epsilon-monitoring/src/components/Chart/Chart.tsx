@@ -3,7 +3,7 @@ import Papa from "papaparse";
 import { Box, Stack, Typography } from "@mui/material";
 import { XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, } from "recharts";
 
-import { dataChart } from "./dataChart";
+import { dataChart } from "../../data/dataChart";
 
 export interface ParsedDataInterface {
   date: string;
@@ -40,7 +40,6 @@ export default function ChartC() {
     Papa.parse(dataChart, {
       complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
-          // filtruje elementy, których pierwszy element to ''
           date: item[0],
           load: Number(item[1]),
           generationPV1a: Number(item[2]),

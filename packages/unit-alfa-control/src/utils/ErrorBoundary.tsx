@@ -45,7 +45,7 @@ class ErrorBoundary extends Component<Props, State> {
             </Typography>
 
             <Button variant="contained" color="warning" onClick={this.handleRetry} sx={{ mt: 2 }}>
-              Spróbuj ponownie
+              Spróbuj ponownie.
             </Button>
           </Box>
 

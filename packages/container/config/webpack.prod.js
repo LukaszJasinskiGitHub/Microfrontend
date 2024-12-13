@@ -25,29 +25,7 @@ const prodConfig = {
         unitGammaControl: `unitGammaControlName@${domain}/unitGammaControl/latest/remoteEntry.js`,
         unitGammaMonitoring: `unitGammaMonitoringName@${domain}/unitGammaMonitoring/latest/remoteEntry.js`,
       },
-      // shared: packageJson.dependencies,
-      shared: {
-        react: {
-          singleton: true,
-          requiredVersion: packageJson.dependencies.react,
-        },
-        "react-dom": {
-          singleton: true,
-          requiredVersion: packageJson.dependencies["react-dom"],
-        },
-        "@mui/material": {
-          singleton: true,
-          requiredVersion: packageJson.dependencies["@mui/material"],
-        },
-        "@emotion/react": {
-          singleton: true,
-          requiredVersion: packageJson.dependencies["@emotion/react"],
-        },
-        "@emotion/styled": {
-          singleton: true,
-          requiredVersion: packageJson.dependencies["@emotion/styled"],
-        },
-      },
+      shared: packageJson.dependencies,
     }),
   ],
 };

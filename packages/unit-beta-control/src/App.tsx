@@ -29,7 +29,6 @@ const App: FC<AppProps> = ({ simulateError }) => {
     Papa.parse(dataControl, {
       complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
-          // filtruje elementy, których pierwszy element to ''
           id: item[0],
           date: item[1],
           price: item[2],
