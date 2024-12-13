@@ -5,9 +5,10 @@ import Chart from "./components/Chart/Chart";
 
 export interface AppProps {
   simulateError?: boolean;
+  isReversedData?: boolean;
 }
 
-const App: FC<AppProps> = ({ simulateError }) => {
+const App: FC<AppProps> = ({ isReversedData, simulateError }) => {
   const [throwError, setThrowError] = useState(false)
 
   const handleSimulateError = () => {
@@ -18,7 +19,7 @@ const App: FC<AppProps> = ({ simulateError }) => {
 
   return (
     <Stack direction="column" flexWrap="wrap" alignItems="center">
-      <Chart />
+      <Chart isReversedData={!!isReversedData} />
 
       {simulateError && (<Button
         variant='contained'

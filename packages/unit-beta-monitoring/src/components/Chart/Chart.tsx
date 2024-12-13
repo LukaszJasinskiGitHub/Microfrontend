@@ -4,6 +4,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, } from "recharts";
 
 import { dataChart } from "../../data/dataChart";
+import { reversedDataChart } from "../../data/reversedDataChart";
 
 export interface ParsedDataInterface {
   date: string;
@@ -27,11 +28,15 @@ const dotProps = { r: 1 };
 const activeDotProps = { r: 6 };
 const lineType = "monotone";
 
-export default function Chart() {
+interface Props {
+  isReversedData: boolean;
+}
+
+const Chart: React.FC<Props> = ({ isReversedData }) => {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
   useEffect(() => {
-    Papa.parse(dataChart, {
+    Papa.parse(isReversedData ? reversedDataChart : dataChart, {
       complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
           date: item[0],
@@ -133,3 +138,5 @@ export default function Chart() {
     </Box>
   );
 }
+
+export default Chart
