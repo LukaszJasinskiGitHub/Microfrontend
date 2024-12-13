@@ -7,9 +7,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import NavigationBar from "./components/NavigationBar";
 const UnitAlfaControlApp = lazy(() => import("./components/UnitAlfaControlApp"));
-// const UnitBetaControlApp = lazy(() => import("./components/UnitBetaControlApp"));
+const UnitBetaControlApp = lazy(() => import("./components/UnitBetaControlApp"));
 const UnitAlfaMonitoringApp = lazy(() => import("./components/UnitAlfaMonitoringApp"));
-// const UnitBetaMonitoringApp = lazy(() => import("./components/UnitBetaMonitoringApp"));
+const UnitBetaMonitoringApp = lazy(() => import("./components/UnitBetaMonitoringApp"));
 const UnitGammaMonitoringApp = lazy(() => import("./components/UnitGammaMonitoringApp"));
 const UnitGammaControlApp = lazy(() => import("./components/UnitGammaControlApp"));
 const UnitDeltaMonitoringApp = lazy(() => import("./components/UnitDeltaMonitoringApp"));
@@ -45,7 +45,7 @@ const App = () => {
                     <UnitAlfaMonitoringApp />
                     <UnitGammaMonitoringApp />
                     <UnitEpsilonMonitoringApp />
-                    {/* <UnitBetaMonitoringApp /> */}
+                    <UnitBetaMonitoringApp />
                     <UnitDeltaMonitoringApp />
                   </Stack>
                 </Stack>
@@ -56,7 +56,7 @@ const App = () => {
                     <UnitAlfaControlApp />
                     <UnitGammaControlApp />
                     <UnitEpsilonControlApp />
-                    {/* <UnitBetaControlApp /> */}
+                    <UnitBetaControlApp />
                   </Stack>
                 </Stack>
               </Box>
