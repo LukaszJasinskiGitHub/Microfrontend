@@ -34,7 +34,6 @@ export default function Chart() {
     Papa.parse(dataChart, {
       complete: function (results: { data: any[]; }) {
         const transformedData = results.data.filter(item => item[0] !== '').map(item => ({
-          // filtruje elementy, których pierwszy element to ''
           date: item[0],
           load: Number(item[1]),
           generation: Number(item[2]),
