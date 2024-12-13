@@ -11,7 +11,7 @@ const prodConfig = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "unitABetaMonitoringName",
+      name: "unitBetaMonitoringName",
       filename: "remoteEntry.js",
       exposes: {
         "./UnitBetaMonitoringApp": "./src/bootstrap.tsx",
