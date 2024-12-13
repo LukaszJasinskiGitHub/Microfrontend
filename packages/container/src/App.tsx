@@ -8,7 +8,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import NavigationBar from "./components/NavigationBar";
 // const UnitAlfaControlApp = lazy(() => import("./components/UnitAlfaControlApp"));
 // const UnitBetaControlApp = lazy(() => import("./components/UnitBetaControlApp"));
-// const UnitAlfaMonitoringApp = lazy(() => import("./components/UnitAlfaMonitoringApp"));
+const UnitAlfaMonitoringApp = lazy(() => import("./components/UnitAlfaMonitoringApp"));
 // const UnitBetaMonitoringApp = lazy(() => import("./components/UnitBetaMonitoringApp"));
 // const UnitGammaMonitoringApp = lazy(() => import("./components/UnitGammaMonitoringApp"));
 // const UnitGammaControlApp = lazy(() => import("./components/UnitGammaControlApp"));
@@ -42,21 +42,21 @@ const App = () => {
                 <Stack flexDirection="column" alignItems="center">
                   <Typography variant="h2">Panel Monitorowania</Typography>
                   <Stack flexDirection="row" alignItems="center" justifyContent="center" flexWrap="wrap">
-                    {/* <UnitAlfaMonitoringApp />
-                    <UnitGammaMonitoringApp />
-                    <UnitEpsilonMonitoringApp />
-                    <UnitBetaMonitoringApp />
-                    <UnitDeltaMonitoringApp /> */}
+                    <UnitAlfaMonitoringApp />
+                    {/* <UnitGammaMonitoringApp /> */}
+                    {/* <UnitEpsilonMonitoringApp /> */}
+                    {/* <UnitBetaMonitoringApp /> */}
+                    {/* <UnitDeltaMonitoringApp /> */}
                   </Stack>
                 </Stack>
 
                 <Stack flexDirection="column" alignItems="center" sx={{ mt: 8 }}>
                   <Typography variant="h2">Panel Sterowania</Typography>
                   <Stack flexDirection="row" alignItems="center" justifyContent="center" flexWrap="wrap">
-                    {/* <UnitAlfaControlApp />
-                    <UnitGammaControlApp />
-                    <UnitEpsilonControlApp />
-                    <UnitBetaControlApp /> */}
+                    {/* <UnitAlfaControlApp /> */}
+                    {/* <UnitGammaControlApp /> */}
+                    {/* <UnitEpsilonControlApp /> */}
+                    {/* <UnitBetaControlApp /> */}
                   </Stack>
                 </Stack>
               </Box>
