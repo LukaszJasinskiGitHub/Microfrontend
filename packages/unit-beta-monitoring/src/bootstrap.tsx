@@ -6,7 +6,7 @@ import ErrorBoundary from "./utils/ErrorBoundary";
 
 let rootInstance: ReactDOM.Root | null = null;
 
-export const mount = (el: Element | null, props: AppProps = { simulateError: false }) => {
+export const mount = (el: Element | null, props: AppProps = { isReversedData: false, simulateError: false }) => {
   if (!el) return;
 
   // Check if a root instance already exists
