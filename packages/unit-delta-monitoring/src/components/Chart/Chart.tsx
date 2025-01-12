@@ -55,7 +55,7 @@ enum ParsedDataKeys {
   BALANCE = "balance"
 }
 
-export default function ChartC() {
+export default function Chart() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
   useEffect(() => {

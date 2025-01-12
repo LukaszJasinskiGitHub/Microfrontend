@@ -50,7 +50,7 @@ const Chart: React.FC<Props> = ({ isReversedData }) => {
         setParsedData(transformedData);
       },
     });
-  }, [dataChart]);
+  }, [isReversedData]);
 
   return (
     <Box

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import React, { Suspense, lazy } from "react";
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -15,9 +15,7 @@ const UnitGammaControlApp = lazy(() => import("./components/UnitGammaControlApp"
 const UnitDeltaMonitoringApp = lazy(() => import("./components/UnitDeltaMonitoringApp"));
 const UnitEpsilonMonitoringApp = lazy(() => import("./components/UnitEpsilonMonitoringApp"));
 const UnitEpsilonControlApp = lazy(() => import("./components/UnitEpsilonControlApp"));
-const SimulationFirst = lazy(() => import("./components/SimulationFirst"));
-const SimulationSecond = lazy(() => import("./components/SimulationSecond"));
-const SimulationThird = lazy(() => import("./components/SimulationThird"));
+const ErrorSimulation = lazy(() => import("./components/ErrorSimulation"));
 
 import "./App.css";
 import { RoutesVars } from "./constants/constRoutes";
@@ -61,9 +59,7 @@ const App = () => {
                 </Stack>
               </Box>
             } />
-            <Route path={RoutesVars.SIMULATION_FIRST} element={<SimulationFirst key="SimulationFirst" />} />
-            <Route path={RoutesVars.SIMULATION_SECOND} element={<SimulationSecond key="SimulationSecond" />} />
-            <Route path={RoutesVars.SIMULATION_THIRD} element={<SimulationThird key="SimulationThird" />} />
+            <Route path={RoutesVars.ERROR_SIMULATION} element={<ErrorSimulation key="ErrorSimulation" />} />
             <Route path="*" element={<MissingRoute />} />
           </Routes>
         </Suspense>

@@ -7,9 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { RoutesVars } from "../constants/constRoutes";
 
 const pages = [
-  { id: '1', name: 'Symulacja I', route: RoutesVars.SIMULATION_FIRST },
-  { id: '2', name: 'Symulacja II', route: RoutesVars.SIMULATION_SECOND },
-  { id: '3', name: 'Symulacja III', route: RoutesVars.SIMULATION_THIRD },
+  { id: '1', name: 'Symulacja Błędu', route: RoutesVars.ERROR_SIMULATION },
 ];
 
 const NavigationBar = () => {
@@ -30,7 +28,6 @@ const NavigationBar = () => {
             noWrap
             component="a"
             onClick={() => navigate(RoutesVars.HOME)}
-
             sx={{
               mr: 4,
               display: { xs: "none", md: "flex" },

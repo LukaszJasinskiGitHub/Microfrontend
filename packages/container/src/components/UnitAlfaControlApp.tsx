@@ -13,7 +13,7 @@ export default () => {
 
     return () => {
       if (ref.current && location.pathname !== RoutesVars.HOME) {
-        unmount(ref.current); // Odmontowywanie
+        unmount(ref.current);
       }
     };
   }, [location.pathname]);
