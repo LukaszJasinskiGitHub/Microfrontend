@@ -33,7 +33,7 @@ enum ParsedDataKeys {
 
 // TODO: change headers PV1a... in data file
 
-export default function ChartC() {
+export default function Chart() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { useLocation } from 'react-router-dom';
-import { Box, Button } from '@mui/material';
+import { Box } from '@mui/material';
 
 import { mount as mountUnitAlphaMonitoring, unmount as unmountUnitAlphaMonitoring } from 'unitAlfaMonitoring/UnitAlfaMonitoringApp';
 import { mount as mountUnitBetaMonitoring, unmount as unmountUnitBetaMonitoring } from 'unitBetaMonitoring/UnitBetaMonitoringApp';
@@ -26,7 +26,7 @@ const unitBetaControlProp = {
 };
 
 
-const SimulationFirst = () => {
+const ErrorSimulation = () => {
   const location = useLocation()
   const refAlphaMonitoring = useRef(null);
   const refBetaMonitoring = useRef(null);
@@ -50,28 +50,23 @@ const SimulationFirst = () => {
 
 
     return () => {
-      if (refAlphaMonitoring.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
+      if (refAlphaMonitoring.current && location.pathname !== RoutesVars.ERROR_SIMULATION) {
         unmountUnitAlphaMonitoring(refAlphaMonitoring.current);
       }
-      if (refBetaMonitoring.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
+      if (refBetaMonitoring.current && location.pathname !== RoutesVars.ERROR_SIMULATION) {
         unmountUnitBetaMonitoring(refBetaMonitoring.current);
       }
-      if (refAlphaControl.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
+      if (refAlphaControl.current && location.pathname !== RoutesVars.ERROR_SIMULATION) {
         unmountUnitAlphaControl(refAlphaControl.current);
       }
-      if (refBetaControl.current && location.pathname !== RoutesVars.SIMULATION_FIRST) {
+      if (refBetaControl.current && location.pathname !== RoutesVars.ERROR_SIMULATION) {
         unmountUnitBetaControl(refBetaControl.current);
       }
     };
   }, [location.pathname]);
 
-  const handleSimulateError = () => {
-    throw new Error('Błąd w mikrofrontendzie!');
-  }
-
   return (
     <Box component="section" flexDirection="column" sx={{ maxWidth: 1900, m: "50px auto" }}>
-      <Button variant='contained' sx={{ my: 2 }} onClick={handleSimulateError}>Symuluj awarię w kontenerze</Button>
       <div ref={refAlphaMonitoring} key="UnitAlfaMonitoringApp"></div>
       <div ref={refBetaMonitoring} key="UnitBetaMonitoringApp"></div>
       <div ref={refAlphaControl} key="UnitAlfaControlApp"></div>
@@ -80,4 +75,4 @@ const SimulationFirst = () => {
   );
 };
 
-export default SimulationFirst;
+export default ErrorSimulation;
