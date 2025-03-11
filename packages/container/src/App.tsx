@@ -29,7 +29,7 @@ const App = () => {
         <NavigationBar />
 
         <Suspense fallback={
-          <Box sx={{ margin: 20 }} display="flex" alignItems="center" flexDirection="column">
+          <Box sx={{ m: 20 }} display="flex" alignItems="center" flexDirection="column">
             <LinearProgress sx={{ mb: 3, width: "100%", height: 10 }} />
             <Typography gutterBottom variant="h2" component="div">Ładowanie Microfrontendu...</Typography>
           </Box>

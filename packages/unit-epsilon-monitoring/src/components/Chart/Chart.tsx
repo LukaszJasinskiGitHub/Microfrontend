@@ -31,8 +31,6 @@ enum ParsedDataKeys {
   BALANCE = "balance"
 }
 
-// TODO: change headers PV1a... in data file
-
 export default function Chart() {
   const [parsedData, setParsedData] = useState<ParsedDataInterface[]>([]);
 

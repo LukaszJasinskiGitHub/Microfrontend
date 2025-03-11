@@ -18,8 +18,8 @@ const devConfig = {
     },
     client: {
       overlay: {
-        warnings: false, // Disable warnings overlay
-        errors: false, // Disable errors overlay
+        warnings: false,
+        errors: false,
       },
     },
   },

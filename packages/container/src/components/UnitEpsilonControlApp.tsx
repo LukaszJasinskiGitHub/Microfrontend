@@ -7,14 +7,10 @@ export default () => {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (ref.current) {
-      mount(ref.current);
-    }
+    if (ref.current) { mount(ref.current); }
 
     return () => {
-      if (ref.current && location.pathname !== RoutesVars.HOME) {
-        unmount(ref.current);
-      }
+      if (ref.current && location.pathname !== RoutesVars.HOME) { unmount(ref.current); }
     };
   }, [location.pathname]);
 

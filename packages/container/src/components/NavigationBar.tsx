@@ -6,9 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { RoutesVars } from "../constants/constRoutes";
 
-const pages = [
-  { id: '1', name: 'Symulacja Błędu', route: RoutesVars.ERROR_SIMULATION },
-];
+const pages = [{ id: '1', name: 'Symulacja Błędu', route: RoutesVars.ERROR_SIMULATION }];
 
 const NavigationBar = () => {
   const navigate = useNavigate();
@@ -39,7 +37,7 @@ const NavigationBar = () => {
               cursor: 'pointer'
             }}
           >
-            Monitor & Control System
+            System Monitorowania i Sterowania
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
             <IconButton
@@ -87,7 +85,7 @@ const NavigationBar = () => {
               cursor: 'pointer'
             }}
           >
-            Monitor & Control System
+            System Monitorowania i Sterowania
           </Typography>
           <Box sx={{ flexGrow: 1, mr: 3, display: { xs: "none", md: "flex", justifyContent: "flex-end" }, }}>
             {pages.map((page) => (

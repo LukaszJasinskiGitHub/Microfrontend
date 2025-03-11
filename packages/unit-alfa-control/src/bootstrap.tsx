@@ -9,7 +9,6 @@ let rootInstance: ReactDOM.Root | null = null;
 export const mount = (el: Element | null, props: AppProps = { simulateError: false }) => {
   if (!el) return;
 
-  // Check if a root instance already exists
   if (!rootInstance || !el.hasChildNodes()) {
     rootInstance = ReactDOM.createRoot(el);
   }
@@ -21,11 +20,10 @@ export const mount = (el: Element | null, props: AppProps = { simulateError: fal
   );
 };
 
-// Clean up the root instance if unmounting is required
 export const unmount = () => {
   if (rootInstance) {
     rootInstance.unmount();
-    rootInstance = null; // Reset for future remounts
+    rootInstance = null;
   }
 };
 
