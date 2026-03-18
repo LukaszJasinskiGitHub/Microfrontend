@@ -24,7 +24,6 @@ const App: FC<AppProps> = ({ simulateError }) => {
   const [parsedDataAll, setParsedDataAll] = useState<ParsedDataInterface[]>([]);
   const [throwError, setThrowError] = useState(false)
 
-
   useEffect(() => {
     Papa.parse(dataControl, {
       complete: function (results: { data: any[]; }) {

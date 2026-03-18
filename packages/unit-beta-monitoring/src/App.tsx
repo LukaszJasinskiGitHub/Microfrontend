@@ -17,6 +17,7 @@ const App: FC<AppProps> = ({ isReversedData, simulateError }) => {
 
   if (throwError) { throw new Error('Błąd w mikrofrontendzie unit-beta-monitoring!'); }
 
+
   return (
     <Stack direction="column" flexWrap="wrap" alignItems="center">
       <Chart isReversedData={!!isReversedData} />

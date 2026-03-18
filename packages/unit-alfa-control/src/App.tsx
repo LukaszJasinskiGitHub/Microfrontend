@@ -44,7 +44,6 @@ const App: FC<AppProps> = ({ simulateError }) => {
     });
   }, [dataControl]);
 
-
   const tableRows = useMemo(() => parsedData && parsedData.map((data) => {
     const { id, date, price, temperature, load, generation, setCharge, chargeLevel } = data;
     return createRowData(id, date, price, temperature, load, generation, setCharge, chargeLevel);
