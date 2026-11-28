@@ -20,6 +20,7 @@ export interface AppProps {
   simulateError?: boolean;
 }
 
+
 const App: FC<AppProps> = ({ simulateError }) => {
   const [parsedDataAll, setParsedDataAll] = useState<ParsedDataInterface[]>([]);
   const [throwError, setThrowError] = useState(false)

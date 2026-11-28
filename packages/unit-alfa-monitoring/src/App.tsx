@@ -3,6 +3,7 @@ import { Button, Stack } from "@mui/material";
 
 import Chart from "./components/Chart/Chart";
 
+
 export interface AppProps {
   simulateError?: boolean;
 }

@@ -64,7 +64,6 @@ const App: FC<AppProps> = ({ simulateError }) => {
 
   if (throwError) { throw new Error('Błąd w mikrofrontendzie unit-epsilon-control!'); }
 
-
   return (
     <Box
       component="section"
